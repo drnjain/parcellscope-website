@@ -16,6 +16,10 @@ private repository.
 | `favicon.svg` | the browser-tab icon |
 | `.nojekyll` | tells GitHub Pages to serve the files as they are |
 
+The look (since 2026-12-14) is "Observatory": near-black background, amber accent, Instrument Serif
+headings over Inter, using the full screen width. Colours are set once at the top of `site.css`;
+`brain.js` takes the brain's colours from there.
+
 Plain static files with no build step. A change pushed to `main` is live a minute or two later.
 
 To change the app address, edit the `href="https://parcellscope.tail1da2ea.ts.net/"` lines in
