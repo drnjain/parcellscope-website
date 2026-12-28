@@ -16,8 +16,6 @@ private repository.
 | `site.css` | colours, fonts and layout (phone to wide monitor) |
 | `brain.js` | the rotating 3D brain in the top section; drag to turn it, double-click to reset |
 | `site.js` | the "How easy it is" demo: four steps that play in turn; clicking a step pauses it |
-| `designs/admin-access.html` | clickable design of the app's admin **Access requests** tab, with made-up example requests; `designs/ACCESS_REQUESTS.md` describes it; it is now built in the app |
-| `designs/` | two alternative looks of the same page, for comparison: `b-editorial.html` (journal style) and `c-bento.html` (dark tiles); not linked from the main page |
 | `favicon.svg` | the browser-tab icon |
 | `.nojekyll` | tells GitHub Pages to serve the files as they are |
 | `CNAME` | the custom domain, `parcellscope.com`; deleting it takes the site back to the github.io address |
