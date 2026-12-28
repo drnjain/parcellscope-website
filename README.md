@@ -11,8 +11,8 @@ private repository.
 | File | What it is |
 |---|---|
 | `index.html` | the page: all text and the links |
-| `contact.html` | Contact page: request a demo, ask a question, working together (`?topic=demo` opens it on the demo choice). The form posts to `https://app.parcellscope.com/api/contact`; admins read the messages in the app's Access tab |
-| `request-access.html` | How to ask for an account; its buttons open the app's own form at `https://app.parcellscope.com/request-access` (the password goes only to the app). An admin approves in the app's Access tab |
+| `contact.html` | Contact page with four choices: Request a demo, Request access, Query, Collaboration (`?topic=demo|access|question|together`). Messages post to `https://app.parcellscope.com/api/contact` and are emailed to info@parcellscope.com; Request access holds the full account form (and *Check my request*), posting to the app's `/api/access-requests`. Both appear in the app's Access tab |
+| `request-access.html` | Old address, kept so links still work: forwards to `contact.html?topic=access` |
 | `site.css` | colours, fonts and layout (phone to wide monitor) |
 | `brain.js` | the rotating 3D brain in the top section; drag to turn it, double-click to reset |
 | `site.js` | the "How easy it is" demo: four steps that play in turn; clicking a step pauses it |

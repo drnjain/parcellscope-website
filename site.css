@@ -325,3 +325,11 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;pa
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .done.on[style*="coral"] b{color:var(--c-coral)}
 .site .btn[hidden]{display:none}
+/* Request access, inside the Contact form */
+.acc-tabs{display:inline-flex;gap:2px;margin:0 0 20px;padding:3px;border:1px solid var(--line);border-radius:2px}
+.acc-tabs button{font:500 13px/1 Inter,sans-serif;padding:9px 14px;border:0;border-radius:2px;background:none;color:inherit;cursor:pointer}
+.acc-tabs button.on{background:var(--ink);color:#fff}
+.acc-tabs[hidden]{display:none}
+.site .field .hint{margin:6px 0 0;text-align:left;font:400 12px/1.45 Inter,sans-serif;letter-spacing:0;text-transform:none;color:var(--t3)}
+.field label.agree{display:flex;gap:10px;align-items:flex-start;text-transform:none;letter-spacing:0;font:400 14px/1.45 Inter,sans-serif}
+.site .field[hidden],.site .opt[hidden],.site .fgrid[hidden],.site .form-foot[hidden]{display:none}

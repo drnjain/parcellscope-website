@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Contact · parcellscope</title>
-<meta name="description" content="Contact parcellscope: request a demo, ask for access, or ask a question.">
+<meta name="description" content="Contact parcellscope: request a demo, request access, send a query, or propose a collaboration.">
 <meta name="theme-color" content="#FBF9F4">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -28,7 +28,7 @@
 <section class="in page-hero">
  <p class="ey">Contact</p>
  <h1>Talk to <em>us.</em></h1>
- <p class="lead">Ask for a demo on data like yours, ask for an account, or just ask a question. We reply by email.</p>
+ <p class="lead">Ask for a demo on data like yours, request an account, send a query or propose a collaboration. We reply by email.</p>
 </section>
 
 <section class="in cols">
@@ -36,21 +36,21 @@
   <div class="topics" role="radiogroup" aria-label="What is this about?">
    <label><input type="radio" name="topic" value="demo" checked><span>Request a demo<small>A guided tour on data like yours</small></span></label>
    <label><input type="radio" name="topic" value="access"><span>Request access<small>An account to use the app</small></span></label>
-   <label><input type="radio" name="topic" value="question"><span>A question<small>About the app or the methods</small></span></label>
-   <label><input type="radio" name="topic" value="together"><span>Working together<small>Studies, data or teaching</small></span></label>
+   <label><input type="radio" name="topic" value="question"><span>Query<small>About the app or the methods</small></span></label>
+   <label><input type="radio" name="topic" value="together"><span>Collaboration<small>Studies, data or teaching</small></span></label>
   </div>
 
-  <div class="done" id="to-access" style="border-left-color:var(--c-blue);background:#F1F6F5">
-   <b>Accounts have their own form.</b>
-   <p>It asks for the details an administrator needs to set up your account and its rights. <a href="https://app.parcellscope.com/request-access">Go to the access request →</a></p>
+  <div class="acc-tabs access-only" role="tablist" aria-label="Request access">
+   <button type="button" class="on" data-acc="new" aria-selected="true">New request</button>
+   <button type="button" data-acc="check" aria-selected="false">Check my request</button>
   </div>
 
   <div class="fgrid" id="fields">
    <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required></div>
    <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
-   <div class="field"><label for="org">Institution <i>(optional)</i></label><input id="org" name="org" autocomplete="organization"></div>
-   <div class="field"><label for="role">Your role <i>(optional)</i></label>
-    <select id="role" name="role"><option value="">Choose…</option><option>Principal investigator</option><option>Postdoctoral researcher</option><option>PhD student</option><option>Research staff</option><option>Clinician</option><option>Other</option></select></div>
+   <div class="field"><label for="org">Institution <i class="opt">(optional)</i></label><input id="org" name="org" autocomplete="organization"></div>
+   <div class="field"><label for="role">Your role <i class="opt">(optional)</i></label>
+    <select id="role" name="role"><option value="">Choose…</option><option>Principal investigator</option><option>Postdoctoral researcher</option><option>PhD student</option><option>Research staff</option><option>Clinician</option><option>Collaborator</option><option>Other</option></select></div>
 
    <div class="field demo-only"><label for="data">Your data</label>
     <select id="data" name="data"><option value="">Choose…</option><option>HCP-Aging / AABC</option><option>Other HCP-style data</option><option>Our own MRI study</option><option>Not sure yet</option></select></div>
@@ -64,11 +64,29 @@
      <label><input type="checkbox" name="interest" value="models"> Mixed models</label>
     </div></div>
 
-   <div class="field full"><label for="msg" id="msg-label">Anything we should know?</label><textarea id="msg" name="message" placeholder="Your study, your questions, or what you would like to see."></textarea></div>
+   <div class="field full access-only"><span class="lab">What do you need to do?</span>
+    <div class="checks-in">
+     <label><input type="checkbox" name="need" value="view" checked> Look at results and figures</label>
+     <label><input type="checkbox" name="need" value="models"> Run mixed models and comparisons</label>
+     <label><input type="checkbox" name="need" value="areas"> Define my own brain areas</label>
+     <label><input type="checkbox" name="need" value="prepare"> Prepare data and run processing</label>
+    </div>
+    <p class="hint">This helps the administrator choose your rights; they make the final choice.</p></div>
+   <div class="field full access-only"><label for="purpose">Purpose</label><textarea id="purpose" maxlength="2000" data-acc-req placeholder="Your project, and how you plan to use the app."></textarea></div>
+   <div class="field access-only"><label for="username">Username</label><input id="username" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="32" pattern="[a-z0-9._\-]{3,32}" data-acc-req><p class="hint">3 to 32 characters: lower-case letters, numbers, . _ -</p></div>
+   <div class="field access-only"><label for="password">Password</label><input id="password" type="password" autocomplete="new-password" minlength="12" maxlength="200" data-acc-req><p class="hint">At least 12 characters. Stored only as a secure hash.</p></div>
+   <div class="field full access-only"><label class="agree"><input type="checkbox" id="dua" data-acc-req> I have, or am covered by, the data use agreement for the study data I will see.</label></div>
+
+   <div class="field full msg-only"><label for="msg" id="msg-label">Anything we should know?</label><textarea id="msg" name="message" placeholder="Your study, your questions, or what you would like to see."></textarea></div>
+  </div>
+
+  <div class="fgrid" id="check" hidden>
+   <div class="field full"><label for="cu">Username you chose</label><input id="cu" autocomplete="username" autocapitalize="off" spellcheck="false"></div>
+   <div class="field full"><button class="btn" type="button" id="cbtn">Check</button></div>
   </div>
 
   <div class="form-foot">
-   <p>We use these details only to reply to you. They are not shared or added to any mailing list.</p>
+   <p id="foot-note">We use these details only to reply to you. They are not shared or added to any mailing list.</p>
    <button class="btn" type="submit" id="send">Send request</button>
   </div>
   <div class="hp" aria-hidden="true"><label>Leave empty <input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
@@ -104,50 +122,93 @@
 </div>
 <script>
 (function(){
- const f=document.getElementById('contact'),demo=[...f.querySelectorAll('.demo-only')],
-  fields=document.getElementById('fields'),toAccess=document.getElementById('to-access'),
-  send=document.getElementById('send'),done=document.getElementById('done'),lab=document.getElementById('msg-label');
- const labels={demo:['Anything we should know?','Send request'],question:['Your question','Send question'],together:['Tell us about the idea','Send message']};
+ const $=id=>document.getElementById(id);
+ const f=$('contact'),fields=$('fields'),check=$('check'),send=$('send'),done=$('done'),lab=$('msg-label'),foot=$('foot-note');
+ const only=k=>[...f.querySelectorAll('.'+k+'-only')];
+ const labels={demo:['Anything we should know?','Send request'],question:['Your query','Send query'],together:['Tell us about the collaboration','Send message'],access:['','Send request']};
+ const notes={msg:'We use these details only to reply to you. They are not shared or added to any mailing list.',
+  access:'Your account stays locked until an administrator approves it. You can check its status here at any time.'};
+ let accTab='new';
+ const cur=()=>f.querySelector('input[name="topic"]:checked').value;
  function topic(v){
-  demo.forEach(d=>d.hidden=v!=='demo');
   const acc=v==='access';
-  toAccess.classList.toggle('on',acc);fields.hidden=acc;send.parentElement.hidden=acc;done.classList.remove('on');
-  if(!acc){lab.textContent=labels[v][0];send.textContent=labels[v][1];}
+  only('demo').forEach(d=>d.hidden=v!=='demo');
+  only('access').forEach(d=>d.hidden=!acc);
+  only('msg').forEach(d=>d.hidden=acc);
+  // required only where shown: hidden required fields would block sending
+  f.querySelectorAll('[data-acc-req]').forEach(x=>x.required=acc);
+  $('org').required=$('role').required=acc;
+  f.querySelectorAll('.opt').forEach(x=>x.hidden=acc);
+  fields.hidden=acc&&accTab==='check';check.hidden=!(acc&&accTab==='check');
+  send.parentElement.hidden=acc&&accTab==='check';
+  lab.textContent=labels[v][0];send.textContent=labels[v][1];
+  foot.textContent=acc?notes.access:notes.msg;
+  done.classList.remove('on');
  }
  f.addEventListener('change',e=>{if(e.target.name==='topic')topic(e.target.value)});
- const q=new URLSearchParams(location.search).get('topic');
+ f.querySelectorAll('[data-acc]').forEach(b=>b.addEventListener('click',()=>{
+  accTab=b.dataset.acc;
+  f.querySelectorAll('[data-acc]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});
+  topic('access');
+ }));
+ const qs=new URLSearchParams(location.search),q=qs.get('topic');
  if(q){const r=f.querySelector('input[name="topic"][value="'+q+'"]');if(r)r.checked=true;}
- topic(f.querySelector('input[name="topic"]:checked').value);
- // Messages go to the app's server (access_requests.py there); admins read them in the app's Access tab.
- // Sent as text/plain so the browser needs no preflight; ?api= points a local preview at a test server.
- const API=(location.hostname.endsWith('parcellscope.com')?null:new URLSearchParams(location.search).get('api'))||'https://app.parcellscope.com';
- const val=id=>(document.getElementById(id)||{}).value||'';
- const show=(ok,t,p)=>{const o=document.getElementById('mail-instead');if(o)o.remove();done.style.borderLeftColor=ok?'':'var(--c-coral)';done.style.background=ok?'':'#FBF0EB';
-  document.getElementById('done-t').textContent=t;document.getElementById('done-p').textContent=p;
+ if(qs.has('check')){accTab='check';f.querySelectorAll('[data-acc]').forEach(x=>x.classList.toggle('on',x.dataset.acc==='check'));}
+ topic(cur());
+ // Everything goes to the app's server (access_requests.py there): messages are emailed to info@parcellscope.com and,
+ // with access requests, shown in the app's Access tab. Sent as text/plain so the browser needs no preflight;
+ // ?api= points a local preview at a test server.
+ const API=(location.hostname.endsWith('parcellscope.com')?null:qs.get('api'))||'https://app.parcellscope.com';
+ const val=id=>($(id)||{}).value||'';
+ const show=(ok,t,p,tone)=>{const o=$('mail-instead');if(o)o.remove();
+  done.style.borderLeftColor=ok?(tone||''):'var(--c-coral)';done.style.background=ok?'':'#FBF0EB';
+  $('done-t').textContent=t;$('done-p').textContent=p;
   done.classList.add('on');done.scrollIntoView({behavior:'smooth',block:'nearest'});};
+ async function post(path,body){
+  try{const r=await fetch(API+path,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(body)});
+   return {r,d:await r.json().catch(()=>({}))};}catch(err){return {r:null,d:{}}}
+ }
+ const lockForm=()=>{f.querySelectorAll('#fields input,#fields select,#fields textarea,.topics input').forEach(x=>x.disabled=true);send.hidden=true;};
+ $('cbtn').addEventListener('click',async()=>{
+  if(!val('cu').trim()){$('cu').focus();return;}
+  const {r,d}=await post('/api/access-requests/status',{username:val('cu').trim().toLowerCase()});
+  const when=t=>t?new Date(t*1000).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'}):'';
+  if(!r||!r.ok)return show(false,'Could not check just now.',(d&&d.detail)||'The server could not be reached. Please try again later.');
+  if(d.status==='pending')show(true,'Waiting for approval.','Sent on '+when(d.t)+'. An administrator has not decided yet.','var(--c-amber)');
+  else if(d.status==='approved')show(true,'Approved.','Approved on '+when(d.decided_t)+'. You can sign in now with Access App at the top of the page.');
+  else if(d.status==='declined')show(false,'Declined.',d.reason?'Reason: '+d.reason:'No reason was given.');
+  else show(false,'No request with that username.','Check the spelling, or send a new request.');
+ });
  f.addEventListener('submit',async e=>{
   e.preventDefault();
+  const topic=cur();
+  if(topic==='access'&&accTab==='check')return;
   if(!f.reportValidity())return;
-  const topic=f.querySelector('input[name="topic"]:checked').value;
   send.disabled=true;
-  let r,d={};
-  try{
-   r=await fetch(API+'/api/contact',{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},
-    body:JSON.stringify({topic,name:val('name'),email:val('email'),org:val('org'),role:val('role'),
-     data:topic==='demo'?val('data'):'',when:topic==='demo'?val('when'):'',
-     interests:topic==='demo'?[...f.querySelectorAll('input[name="interest"]:checked')].map(x=>x.value):[],
-     message:val('msg'),website:val('website')})});
-   d=await r.json().catch(()=>({}));
-  }catch(err){r=null}
+  if(topic==='access'){
+   const {r,d}=await post('/api/access-requests',{name:val('name'),email:val('email'),org:val('org'),role:val('role'),
+    needs:[...f.querySelectorAll('input[name="need"]:checked')].map(x=>x.value),purpose:val('purpose'),
+    username:val('username').trim().toLowerCase(),password:val('password'),dua:$('dua').checked,website:val('website')});
+   send.disabled=false;
+   if(r&&r.ok){
+    const u=val('username').trim().toLowerCase();$('password').value='';lockForm();
+    show(true,'Request sent.','An administrator will review it. Once it is approved, sign in with Access App using the username '+u+' and the password you chose.');
+   }else if(r){show(false,'Your request was not sent.',(d&&d.detail)||'Something in the form needs another look.');}
+   else{show(false,'The form could not reach us just now.','Please try again later. For help, write to info@parcellscope.com (never send your password by email).');}
+   return;
+  }
+  const {r,d}=await post('/api/contact',{topic,name:val('name'),email:val('email'),org:val('org'),role:val('role'),
+   data:topic==='demo'?val('data'):'',when:topic==='demo'?val('when'):'',
+   interests:topic==='demo'?[...f.querySelectorAll('input[name="interest"]:checked')].map(x=>x.value):[],
+   message:val('msg'),website:val('website')});
   send.disabled=false;
   if(r&&r.ok){
-   f.querySelectorAll('#fields input,#fields select,#fields textarea').forEach(x=>x.disabled=true);send.hidden=true;
-   show(true,'Thank you. Your message has been sent.','We will reply by email to '+val('email')+'.');
+   lockForm();show(true,'Thank you. Your message has been sent.','We will reply by email to '+val('email')+'.');
   }else if(r&&r.status===400){
    show(false,'Please check the form.',(d&&d.detail)||'Something in the form needs another look.');
   }else{
    // the app could not take it: offer the same message through the visitor's own email app, to info@parcellscope.com
-   const label={demo:'Demo request',question:'Question',together:'Working together'}[topic];
+   const label={demo:'Demo request',question:'Query',together:'Collaboration'}[topic];
    const lines=[label+' from the parcellscope website','','Name: '+val('name'),'Email: '+val('email')];
    if(val('org'))lines.push('Institution: '+val('org'));
    if(val('role'))lines.push('Role: '+val('role'));
@@ -156,9 +217,8 @@
    lines.push('',val('msg'));
    const href='mailto:info@parcellscope.com?subject='+encodeURIComponent('parcellscope: '+label.toLowerCase()+' from '+val('name'))+'&body='+encodeURIComponent(lines.join('\n'));
    show(false,'The form could not reach us just now.','You can still send it: the button below opens your email app with the message ready to send to info@parcellscope.com.');
-   const old=document.getElementById('mail-instead');if(old)old.remove();
    const a=document.createElement('a');a.id='mail-instead';a.className='btn';a.href=href;a.textContent='Send by email instead';a.style.marginTop='12px';
-   document.getElementById('done-p').after(a);
+   $('done-p').after(a);
   }
  });
 })();
