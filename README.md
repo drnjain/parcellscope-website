@@ -11,12 +11,12 @@ private repository.
 | File | What it is |
 |---|---|
 | `index.html` | the page: all text and the links |
-| `contact.html` | Contact page: request a demo, ask a question, working together (`?topic=demo` opens it on the demo choice); a prototype, its form sends nothing yet |
-| `request-access.html` | Ask for an account: the person picks a username and password, an admin approves and sets the rights; a prototype, its form sends nothing yet |
+| `contact.html` | Contact page: request a demo, ask a question, working together (`?topic=demo` opens it on the demo choice). The form posts to `https://app.parcellscope.com/api/contact`; admins read the messages in the app's Access tab |
+| `request-access.html` | How to ask for an account; its buttons open the app's own form at `https://app.parcellscope.com/request-access` (the password goes only to the app). An admin approves in the app's Access tab |
 | `site.css` | colours, fonts and layout (phone to wide monitor) |
 | `brain.js` | the rotating 3D brain in the top section; drag to turn it, double-click to reset |
 | `site.js` | the "How easy it is" demo: four steps that play in turn; clicking a step pauses it |
-| `designs/admin-access.html` | clickable design of the app's admin **Access requests** tab, with made-up example requests; `designs/ACCESS_REQUESTS.md` says how it would be built into the app |
+| `designs/admin-access.html` | clickable design of the app's admin **Access requests** tab, with made-up example requests; `designs/ACCESS_REQUESTS.md` describes it; it is now built in the app |
 | `designs/` | two alternative looks of the same page, for comparison: `b-editorial.html` (journal style) and `c-bento.html` (dark tiles); not linked from the main page |
 | `favicon.svg` | the browser-tab icon |
 | `.nojekyll` | tells GitHub Pages to serve the files as they are |

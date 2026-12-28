@@ -42,7 +42,7 @@
 
   <div class="done" id="to-access" style="border-left-color:var(--c-blue);background:#F1F6F5">
    <b>Accounts have their own form.</b>
-   <p>It asks for the details an administrator needs to set up your account and its rights. <a href="request-access.html">Go to the access request →</a></p>
+   <p>It asks for the details an administrator needs to set up your account and its rights. <a href="https://app.parcellscope.com/request-access">Go to the access request →</a></p>
   </div>
 
   <div class="fgrid" id="fields">
@@ -71,10 +71,8 @@
    <p>We use these details only to reply to you. They are not shared or added to any mailing list.</p>
    <button class="btn" type="submit" id="send">Send request</button>
   </div>
-  <div class="done" id="done" role="status">
-   <b>Thank you. Your message is ready.</b>
-   <p><span class="proto">Prototype</span> This form is not connected yet, so nothing was sent. Once connected, you will get a reply by email.</p>
-  </div>
+  <div class="hp" aria-hidden="true"><label>Leave empty <input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
+  <div class="done" id="done" role="status" aria-live="polite"><b id="done-t"></b><p id="done-p"></p></div>
  </form>
 
  <aside class="aside">
@@ -116,10 +114,34 @@
  const q=new URLSearchParams(location.search).get('topic');
  if(q){const r=f.querySelector('input[name="topic"][value="'+q+'"]');if(r)r.checked=true;}
  topic(f.querySelector('input[name="topic"]:checked').value);
- f.addEventListener('submit',e=>{
+ // Messages go to the app's server (access_requests.py there); admins read them in the app's Access tab.
+ // Sent as text/plain so the browser needs no preflight; ?api= points a local preview at a test server.
+ const API=(location.hostname.endsWith('parcellscope.com')?null:new URLSearchParams(location.search).get('api'))||'https://app.parcellscope.com';
+ const val=id=>(document.getElementById(id)||{}).value||'';
+ const show=(ok,t,p)=>{done.style.borderLeftColor=ok?'':'var(--c-coral)';done.style.background=ok?'':'#FBF0EB';
+  document.getElementById('done-t').textContent=t;document.getElementById('done-p').textContent=p;
+  done.classList.add('on');done.scrollIntoView({behavior:'smooth',block:'nearest'});};
+ f.addEventListener('submit',async e=>{
   e.preventDefault();
   if(!f.reportValidity())return;
-  done.classList.add('on');done.scrollIntoView({behavior:'smooth',block:'nearest'});
+  const topic=f.querySelector('input[name="topic"]:checked').value;
+  send.disabled=true;
+  let r,d={};
+  try{
+   r=await fetch(API+'/api/contact',{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},
+    body:JSON.stringify({topic,name:val('name'),email:val('email'),org:val('org'),role:val('role'),
+     data:topic==='demo'?val('data'):'',when:topic==='demo'?val('when'):'',
+     interests:topic==='demo'?[...f.querySelectorAll('input[name="interest"]:checked')].map(x=>x.value):[],
+     message:val('msg'),website:val('website')})});
+   d=await r.json().catch(()=>({}));
+  }catch(err){r=null}
+  send.disabled=false;
+  if(r&&r.ok){
+   f.querySelectorAll('#fields input,#fields select,#fields textarea').forEach(x=>x.disabled=true);send.hidden=true;
+   show(true,'Thank you. Your message has been sent.','We will reply by email to '+val('email')+'.');
+  }else{
+   show(false,'Your message was not sent.',(d&&d.detail)||'The server could not be reached. Please try again later.');
+  }
  });
 })();
 </script>

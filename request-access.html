@@ -28,7 +28,7 @@
 <section class="in page-hero">
  <p class="ey">Request access</p>
  <h1>Ask for an <em>account.</em></h1>
- <p class="lead">Choose your username and password now. An administrator reviews your request and sets what you can use. Once it is approved, you sign in with the details you chose.</p>
+ <p class="lead">Choose your username and password when you ask. An administrator reviews your request and sets what you can use. Once it is approved, you sign in with the details you chose.</p>
  <div class="flow3" aria-label="How access works">
   <div><b>1</b><h3>You ask</h3><p>Fill in this form, with a username and password of your choice.</p></div>
   <div><b>2</b><h3>An administrator reviews</h3><p>They check the request and choose your rights. Until then, the account cannot sign in.</p></div>
@@ -38,56 +38,17 @@
 
 <section class="in cols">
  <div class="card">
-  <div class="tabs2" role="tablist" aria-label="Request or check">
-   <button role="tab" aria-selected="true" aria-controls="p-req" id="t-req">New request</button>
-   <button role="tab" aria-selected="false" aria-controls="p-chk" id="t-chk" tabindex="-1">Check my request</button>
+  <h2 style="font-size:30px;line-height:1.1">The request form is on the <em>app.</em></h2>
+  <p style="margin-top:10px;font:400 19px/1.55 var(--head);color:var(--t2)">Because you choose a password, the form lives on the app’s own server, which keeps the accounts. It opens in a new tab.</p>
+  <div class="ctas" style="margin-top:22px">
+   <a class="btn" href="https://app.parcellscope.com/request-access" target="_blank" rel="noopener">Open the request form</a>
+   <a class="btn ghost" href="https://app.parcellscope.com/request-access?check" target="_blank" rel="noopener">Check my request</a>
   </div>
-
-  <form id="p-req" role="tabpanel" aria-labelledby="t-req" novalidate>
-   <div class="fgrid">
-    <div class="field"><label for="n">Full name</label><input id="n" autocomplete="name" required></div>
-    <div class="field"><label for="e">Work email</label><input id="e" type="email" autocomplete="email" required><p class="hintx">Used only about this request.</p></div>
-    <div class="field"><label for="o">Institution</label><input id="o" autocomplete="organization" required></div>
-    <div class="field"><label for="r">Your role</label>
-     <select id="r" required><option value="">Choose…</option><option>Principal investigator</option><option>Postdoctoral researcher</option><option>PhD student</option><option>Research staff</option><option>Collaborator</option><option>Other</option></select></div>
-
-    <div class="field full"><span class="lab">What do you need to do?</span>
-     <div class="checks-in">
-      <label><input type="checkbox" name="need" value="view" checked> Look at results and figures</label>
-      <label><input type="checkbox" name="need" value="models"> Run mixed models and comparisons</label>
-      <label><input type="checkbox" name="need" value="areas"> Define my own brain areas</label>
-      <label><input type="checkbox" name="need" value="prepare"> Prepare data and run processing</label>
-     </div>
-     <p class="hintx">This helps the administrator choose your rights; they make the final choice.</p></div>
-
-    <div class="field full"><label for="why">Purpose</label><textarea id="why" required placeholder="Your project, and how you plan to use the app."></textarea></div>
-
-    <div class="field"><label for="u">Username</label><input id="u" autocomplete="username" required pattern="[a-z0-9._-]{3,32}"><p class="hintx">3 to 32 characters: lower-case letters, numbers, . _ -</p></div>
-    <div class="field"><label for="pw">Password</label><input id="pw" type="password" autocomplete="new-password" required minlength="12"><p class="hintx">At least 12 characters. Stored only as a secure hash.</p></div>
-
-    <div class="field full">
-     <label class="agree"><input type="checkbox" id="dua" required> I have, or am covered by, the data use agreement for the study data I will see.</label>
-    </div>
-   </div>
-   <div class="form-foot">
-    <p>Your account stays locked until an administrator approves it. You can check its status here at any time.</p>
-    <button class="btn" type="submit">Send request</button>
-   </div>
-   <div class="done" id="sent" role="status">
-    <b>Request received: waiting for approval.</b>
-    <p><span class="proto">Prototype</span> This form is not connected to the app yet, so nothing was stored. Once connected, use “Check my request” with your username to follow it.</p>
-   </div>
-  </form>
-
-  <form id="p-chk" role="tabpanel" aria-labelledby="t-chk" hidden novalidate>
-   <div class="fgrid">
-    <div class="field full"><label for="cu">Username you chose</label><input id="cu" autocomplete="username" required></div>
-   </div>
-   <div class="form-foot"><p>Shows whether your request is waiting, approved or declined.</p><button class="btn" type="submit">Check</button></div>
-   <div id="st" hidden>
-    <div class="status" role="status"><div><b>Waiting for approval</b><p>Sent on <span id="st-d"></span>. An administrator has not reviewed it yet. <span class="proto">Prototype</span> example status only.</p></div></div>
-   </div>
-  </form>
+  <div class="flow3" style="margin-top:28px">
+   <div><b>✓</b><h3>What you will need</h3><p>Your name, work email, institution and role, and a short purpose.</p></div>
+   <div><b>✓</b><h3>What you choose</h3><p>A username, and a password of at least 12 characters.</p></div>
+   <div><b>✓</b><h3>What you confirm</h3><p>That you have, or are covered by, the data use agreement for the data you will see.</p></div>
+  </div>
  </div>
 
  <aside class="aside">
@@ -113,20 +74,5 @@
 
 <footer><div class="in"><span>parcellscope · brain imaging analysis in one place</span><span>Brain shape: MNI152 template and Harvard-Oxford atlas, from FSL</span></div></footer>
 </div>
-<script>
-(function(){
- const tabs=[document.getElementById('t-req'),document.getElementById('t-chk')];
- function sel(i){tabs.forEach((t,k)=>{t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=k!==i;});}
- tabs.forEach((t,i)=>{t.addEventListener('click',()=>sel(i));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){sel(1-i);tabs[1-i].focus();}})});
- const req=document.getElementById('p-req');
- req.addEventListener('submit',e=>{e.preventDefault();if(!req.reportValidity())return;
-  document.getElementById('pw').value='';   // never keep the password in the page
-  const s=document.getElementById('sent');s.classList.add('on');s.scrollIntoView({behavior:'smooth',block:'nearest'});});
- const chk=document.getElementById('p-chk');
- chk.addEventListener('submit',e=>{e.preventDefault();if(!chk.reportValidity())return;
-  document.getElementById('st-d').textContent=new Date().toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'});
-  document.getElementById('st').hidden=false;});
-})();
-</script>
 </body>
 </html>

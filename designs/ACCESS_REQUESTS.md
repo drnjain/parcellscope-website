@@ -1,8 +1,12 @@
 # Access requests: design for the app
 
-Status: **design only**. Nothing here is built in the app yet. The website pages
-(`request-access.html`, `contact.html`) and the admin prototype (`designs/admin-access.html`)
-show the look and the flow; their forms are not connected to anything.
+Status: **built** in the app (repo `parcellscope`, branch `access-requests-2026-12-28`, record Part 96).
+The app serves the request form at `https://app.parcellscope.com/request-access`, and the admin
+reviews requests in the new **Access** tab. The website's `request-access.html` links there. Its
+Contact page posts to `https://app.parcellscope.com/api/contact`, and the messages appear in the
+same Access tab. Below is the design as written before it was built. One thing differs: the
+storage file is `access_requests.json`, and contact messages are kept in `messages.json` beside
+it.
 
 ## The flow
 
