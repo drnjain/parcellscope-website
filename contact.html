@@ -89,6 +89,10 @@
    <p>A guided walk through preparing data, choosing brain areas, single-session, multi-session and longitudinal results, a mixed model, and saving a figure.</p>
   </div>
   <div class="blk">
+   <h2>Email us</h2>
+   <p>Or write to <a href="mailto:info@parcellscope.com">info@parcellscope.com</a>. Messages sent with this form go to the same address.</p>
+  </div>
+  <div class="blk">
    <h2>Already have an account?</h2>
    <p>Use <b>Access App</b> at the top of any page.</p>
   </div>
@@ -118,7 +122,7 @@
  // Sent as text/plain so the browser needs no preflight; ?api= points a local preview at a test server.
  const API=(location.hostname.endsWith('parcellscope.com')?null:new URLSearchParams(location.search).get('api'))||'https://app.parcellscope.com';
  const val=id=>(document.getElementById(id)||{}).value||'';
- const show=(ok,t,p)=>{done.style.borderLeftColor=ok?'':'var(--c-coral)';done.style.background=ok?'':'#FBF0EB';
+ const show=(ok,t,p)=>{const o=document.getElementById('mail-instead');if(o)o.remove();done.style.borderLeftColor=ok?'':'var(--c-coral)';done.style.background=ok?'':'#FBF0EB';
   document.getElementById('done-t').textContent=t;document.getElementById('done-p').textContent=p;
   done.classList.add('on');done.scrollIntoView({behavior:'smooth',block:'nearest'});};
  f.addEventListener('submit',async e=>{
@@ -139,8 +143,22 @@
   if(r&&r.ok){
    f.querySelectorAll('#fields input,#fields select,#fields textarea').forEach(x=>x.disabled=true);send.hidden=true;
    show(true,'Thank you. Your message has been sent.','We will reply by email to '+val('email')+'.');
+  }else if(r&&r.status===400){
+   show(false,'Please check the form.',(d&&d.detail)||'Something in the form needs another look.');
   }else{
-   show(false,'Your message was not sent.',(d&&d.detail)||'The server could not be reached. Please try again later.');
+   // the app could not take it: offer the same message through the visitor's own email app, to info@parcellscope.com
+   const label={demo:'Demo request',question:'Question',together:'Working together'}[topic];
+   const lines=[label+' from the parcellscope website','','Name: '+val('name'),'Email: '+val('email')];
+   if(val('org'))lines.push('Institution: '+val('org'));
+   if(val('role'))lines.push('Role: '+val('role'));
+   if(topic==='demo'){if(val('data'))lines.push('Our data: '+val('data'));if(val('when'))lines.push('Suits us: '+val('when'));
+    const ints=[...f.querySelectorAll('input[name="interest"]:checked')].map(x=>x.parentElement.textContent.trim());if(ints.length)lines.push('Interested in: '+ints.join(', '));}
+   lines.push('',val('msg'));
+   const href='mailto:info@parcellscope.com?subject='+encodeURIComponent('parcellscope: '+label.toLowerCase()+' from '+val('name'))+'&body='+encodeURIComponent(lines.join('\n'));
+   show(false,'The form could not reach us just now.','You can still send it: the button below opens your email app with the message ready to send to info@parcellscope.com.');
+   const old=document.getElementById('mail-instead');if(old)old.remove();
+   const a=document.createElement('a');a.id='mail-instead';a.className='btn';a.href=href;a.textContent='Send by email instead';a.style.marginTop='12px';
+   document.getElementById('done-p').after(a);
   }
  });
 })();
