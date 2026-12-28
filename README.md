@@ -1,10 +1,10 @@
 # parcellscope website
 
 The public front page for parcellscope, served by GitHub Pages at
-**https://drnjain.github.io/parcellscope-website/**.
+**https://parcellscope.com** (custom domain, set by the `CNAME` file; DNS at Cloudflare).
 
 It describes the app for visitors and sends them to the app's sign-in page with
-**Access App** (`https://parcellscope.tail1da2ea.ts.net/`). It holds no participant data and
+**Access App**, which opens `https://app.parcellscope.com/` in a new tab. It holds no participant data and
 nothing about how the app works behind the scenes. The app's own code lives in a separate,
 private repository.
 
@@ -15,6 +15,7 @@ private repository.
 | `brain.js` | the rotating 3D brain in the top section; drag to turn it, double-click to reset |
 | `favicon.svg` | the browser-tab icon |
 | `.nojekyll` | tells GitHub Pages to serve the files as they are |
+| `CNAME` | the custom domain, `parcellscope.com`; deleting it takes the site back to the github.io address |
 
 The look (since 2026-12-14) is "Observatory": near-black background, amber accent, Instrument Serif
 headings over Inter, using the full screen width. Colours are set once at the top of `site.css`;
@@ -22,8 +23,8 @@ headings over Inter, using the full screen width. Colours are set once at the to
 
 Plain static files with no build step. A change pushed to `main` is live a minute or two later.
 
-To change the app address, edit the `href="https://parcellscope.tail1da2ea.ts.net/"` lines in
-`index.html` (there are three Access App buttons).
+To change the app address, edit the `href="https://app.parcellscope.com/"` lines in
+`index.html` (there are three Access App buttons, each with `target="_blank"` to open a new tab).
 
 The brain shape comes from FSL's MNI152 1 mm template (every surface voxel) and the
 Harvard-Oxford subcortical atlas (thalamus, caudate, putamen, pallidum, hippocampus,
