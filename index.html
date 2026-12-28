@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>parcellscope · brain imaging analysis, without the scripting</title>
-<meta name="description" content="parcellscope takes brain imaging studies from downloaded scans to finished figures in one place: connectivity, brain structure and behaviour across visits. No coding, on any device.">
+<title>parcellscope · brain imaging analysis in one place</title>
+<meta name="description" content="parcellscope brings the steps of a brain imaging study into one browser app: preparing data, choosing brain areas, connectivity, brain structure and behaviour across single-session, multi-session and longitudinal designs, and figures.">
 <meta name="theme-color" content="#F4F2ED">
 <meta name="color-scheme" content="light">
 <meta property="og:title" content="parcellscope">
-<meta property="og:description" content="From downloaded scans to finished figures, without writing a line of code.">
+<meta property="og:description" content="Brain imaging analysis, from scans to figures, in one place.">
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,7 +24,7 @@
 <header class="top"><div class="in">
  <a class="brand" href="#top" aria-label="parcellscope, back to top"><span class="mark" aria-hidden="true"></span>parcellscope</a>
  <nav aria-label="Sections">
-  <a href="#time">Save time</a><a href="#does">What it does</a><a href="#ease">How easy</a><a href="#trust">Trust</a>
+  <a href="#time">Save time</a><a href="#does">What it does</a><a href="#designs">Study designs</a><a href="#ease">How it works</a><a href="#trust">Checks</a>
  </nav>
  <a class="btn sm" href="https://app.parcellscope.com/" target="_blank" rel="noopener">Access App</a>
 </div></header>
@@ -34,14 +34,14 @@
 <!-- ============ HERO ============ -->
 <section class="in hero" id="top">
  <div class="ht">
-  <p class="tag"><span class="dot"></span>Brain imaging analysis, all in one place</p>
-  <h1>From scans to <em>paper figures.</em><br>Without writing a line of code.</h1>
-  <p class="lead">parcellscope does the slow, careful parts of a brain imaging study for you: preparing the data, measuring brain areas, running the statistics and drawing the figures. You click. It checks. You get answers you can publish.</p>
+  <p class="tag"><span class="dot"></span>Brain imaging analysis in one place</p>
+  <h1>From scans to <em>figures,</em><br>step by step.</h1>
+  <p class="lead">parcellscope brings the steps of a brain imaging study together: preparing the data, choosing brain areas, running the statistics and drawing figures. Most of it is done with menus, tick boxes and buttons, and each step shows its settings so you can check them.</p>
   <div class="ctas">
    <a class="btn" href="https://app.parcellscope.com/" target="_blank" rel="noopener">Access App</a>
-   <a class="btn ghost" href="#ease">See how easy it is</a>
+   <a class="btn ghost" href="#ease">See how it works</a>
   </div>
-  <p class="spec">Functional connectivity · brain structure (VBM) · behaviour · several visits · mixed models</p>
+  <p class="spec">Functional connectivity · brain structure (VBM) · behaviour · single-session, multi-session and longitudinal data · mixed models</p>
  </div>
  <div class="s3d">
   <canvas data-anim="brain3d" aria-label="A rotating 3D brain with its deep inner areas lit up; drag to turn it"></canvas>
@@ -50,59 +50,59 @@
 </section>
 
 <section class="in strip" aria-label="parcellscope at a glance">
- <div><b>0</b><span>lines of code to write</span></div>
- <div><b>3</b><span>kinds of data together: activity, structure, behaviour</span></div>
- <div><b>1</b><span>choice of brain areas, used on every page</span></div>
- <div><b>300<small>dpi</small></b><span>figures, ready for a journal or slide</span></div>
+ <div><b>3</b><span>kinds of data: connectivity, structure, behaviour</span></div>
+ <div><b>3</b><span>study designs: single session, multiple sessions, longitudinal</span></div>
+ <div><b>1</b><span>set of brain areas, shared by every page</span></div>
+ <div><b>300<small>dpi</small></b><span>PNG, plus SVG, for every saved figure</span></div>
 </section>
 
 <!-- ============ TIME ============ -->
 <section class="in time" id="time">
  <div class="head">
-  <p class="ey">Where your time goes</p>
-  <h2>The usual way is a pile of scripts. <em>This is one app.</em></h2>
-  <p class="side">Every row below is a job that normally means writing code, running it, checking it, and doing it again when something changes. In parcellscope each one is a click or a tick box.</p>
+  <p class="ey">Where the time goes</p>
+  <h2>Less time on the plumbing, <em>more on the questions.</em></h2>
+  <p class="side">Many routine jobs in an imaging study mean writing a script, running it, checking it and running it again when something changes. parcellscope handles these jobs through the interface.</p>
  </div>
 
- <div class="vs" role="table" aria-label="The usual way compared with parcellscope">
-  <div class="vs-h" role="row"><span role="columnheader">The job</span><span role="columnheader">The usual way</span><span role="columnheader">In parcellscope</span></div>
+ <div class="vs" role="table" aria-label="The typical way compared with parcellscope">
+  <div class="vs-h" role="row"><span role="columnheader">The job</span><span role="columnheader">Typically</span><span role="columnheader">In parcellscope</span></div>
   <div class="vs-r" role="row">
-   <b role="cell">Get the downloads in order</b>
-   <p role="cell" class="old">Unzip, rename and sort every person's scans into folders by hand, or write a script to do it.</p>
-   <p role="cell" class="new">Fill in two folders. The app builds the command and runs it for you.</p>
+   <b role="cell">Getting downloads in order</b>
+   <p role="cell" class="old">Sort each person’s scans into folders by hand, or write a script for it.</p>
+   <p role="cell" class="new">Fill in the folders. The app builds the command, shows it, and runs it.</p>
   </div>
   <div class="vs-r" role="row">
-   <b role="cell">Pick the brain areas to study</b>
-   <p role="cell" class="old">Look up label numbers in atlas files, write masks, hope the left and right sides are not swapped.</p>
-   <p role="cell" class="new">Click the area on a brain. Wrong side? It is flagged at once.</p>
+   <b role="cell">Picking brain areas</b>
+   <p role="cell" class="old">Look up label numbers in atlas files and build masks for each side.</p>
+   <p role="cell" class="new">Click areas on a brain view. A parcel placed on the wrong side is flagged.</p>
   </div>
   <div class="vs-r" role="row">
-   <b role="cell">Check a result on another atlas</b>
-   <p role="cell" class="old">Copy the whole pipeline, change the atlas, run it again, line up the two sets of numbers.</p>
-   <p role="cell" class="new">Add a second row to the grid. Both are compared side by side on the same people.</p>
+   <b role="cell">Trying another atlas</b>
+   <p role="cell" class="old">Re-run the pipeline with the new atlas and line up the two sets of numbers.</p>
+   <p role="cell" class="new">Add another case. Both are computed on the same people and settings.</p>
   </div>
   <div class="vs-r" role="row">
-   <b role="cell">Test change between visits</b>
-   <p role="cell" class="old">Match people across visits, write the paired tests, correct for many comparisons.</p>
-   <p role="cell" class="new">Tick the visits and choose “Same subjects”. Tests and corrections appear on the chart.</p>
+   <b role="cell">Handling several visits</b>
+   <p role="cell" class="old">Match people across visits, write the tests, correct for multiple comparisons.</p>
+   <p role="cell" class="new">Choose single session, multiple sessions or longitudinal. The matching tests follow.</p>
   </div>
   <div class="vs-r" role="row">
-   <b role="cell">Fit a mixed model</b>
-   <p role="cell" class="old">Reshape the tables, join behaviour to imaging, write the model formula, debug it.</p>
-   <p role="cell" class="new">Choose the outcome, tick the terms. The formula is written for you.</p>
+   <b role="cell">Fitting a mixed model</b>
+   <p role="cell" class="old">Reshape and join the tables, then write and debug the model formula.</p>
+   <p role="cell" class="new">Choose the outcome and tick the terms. The formula is built from your choices.</p>
   </div>
   <div class="vs-r" role="row">
-   <b role="cell">Make the figure</b>
-   <p role="cell" class="old">Redraw the plot, fix fonts and colours, export at the right resolution, repeat for every panel.</p>
-   <p role="cell" class="new">Press “Save figure”. You get SVG and 300 dpi PNG, ready to paste.</p>
+   <b role="cell">Making figures</b>
+   <p role="cell" class="old">Redraw plots, fix fonts and export each panel at the right size.</p>
+   <p role="cell" class="new">Press “Save figure” for SVG and 300 dpi PNG. Tables also come as CSV.</p>
   </div>
  </div>
 
- <ul class="never" aria-label="Things you never do again">
-  <li>Never re-run a pipeline to answer a small question</li>
-  <li>Never copy numbers from one program into another</li>
-  <li>Never wonder which script made which figure</li>
-  <li>Never wait at your desk: start a long job and check from your phone</li>
+ <ul class="never" aria-label="What this helps with">
+  <li>Fewer re-runs to answer a small question</li>
+  <li>Numbers stay in one place, from analysis to figure</li>
+  <li>File names record what each figure shows</li>
+  <li>Long jobs run on the server, not your laptop</li>
  </ul>
 </section>
 
@@ -110,93 +110,128 @@
 <section class="in does" id="does">
  <div class="head">
   <p class="ey">What it does</p>
-  <h2>One journey, <em>start to finish.</em></h2>
-  <p class="side">Five rooms, in the order you need them. Each one picks up exactly what the last one made, so nothing gets lost between steps.</p>
+  <h2>Five steps, <em>one place.</em></h2>
+  <p class="side">Each step reads what the one before it produced, so your choices carry through from one step to the next.</p>
  </div>
 
  <ol class="flow">
   <li style="--k:var(--c-blue)">
    <span class="n">01</span><h3>Prepare</h3>
-   <p>Turn raw downloads into tidy, analysis-ready data. The app shows how much disk space and time a run will take before you start.</p>
-   <details><summary>For specialists</summary><p>Organises HCP downloads per subject and session; extracts parcel time series for each preprocessing “arm” (smoothing, band-pass, scaling); segments T1 scans with CAT12 for VBM. Every command is shown and can be copied.</p></details>
+   <p>Turn raw downloads into analysis-ready data. Before a run, the app estimates disk space and time from your earlier runs.</p>
+   <details><summary>For specialists</summary><p>Organises HCP downloads per subject and session; extracts parcel time series for each preprocessing “arm” (smoothing, band-pass, scaling); segments T1 scans with CAT12 for VBM. Commands are shown and can be copied.</p></details>
   </li>
   <li style="--k:var(--c-coral)">
    <span class="n">02</span><h3>Choose brain areas</h3>
-   <p>Pick the areas you care about by clicking a 3D brain and MRI slices. Choose once, and every result uses the same areas.</p>
-   <details><summary>For specialists</summary><p>Hundreds of parcels from several atlases at their real MNI positions, plus each person’s own FreeSurfer hippocampus. Region check shows voxel counts, centre distances and overlaps.</p></details>
+   <p>Pick areas by clicking a 3D brain and MRI slices. The same areas are then used across the app.</p>
+   <details><summary>For specialists</summary><p>Parcels from several atlases at their MNI positions, plus each person’s own FreeSurfer hippocampus. A region check shows voxel counts, centre distances and overlaps.</p></details>
   </li>
   <li style="--k:var(--c-mint)">
    <span class="n">03</span><h3>See the results</h3>
-   <p>Connections between areas, the size of areas, and memory and thinking scores, visit by visit, in one place.</p>
-   <details><summary>For specialists</summary><p>Pearson r or Fisher z matrices per case and hemisphere (L, R, L+R); paired t-tests on the same subjects with FDR q; VBM grey-matter volumes; cognition and personality measures across visits.</p></details>
+   <p>Connections between areas, the size of areas, and cognitive and personality scores, visit by visit.</p>
+   <details><summary>For specialists</summary><p>Pearson r or Fisher z matrices per case and hemisphere (L, R, L+R); paired t-tests with FDR q for longitudinal data; VBM grey-matter volumes; behavioural measures across visits.</p></details>
   </li>
   <li style="--k:var(--c-amber)">
    <span class="n">04</span><h3>Model it</h3>
-   <p>Ask how things relate: does a memory score track brain change with age? Build the question with tick boxes.</p>
+   <p>Look at how measures relate, for example a memory score and brain change with age, using a model built from tick boxes.</p>
    <details><summary>For specialists</summary><p>Linear mixed models with a random intercept per person over any set of visits; outcomes from connectivity, behaviour or structure; age, sex and time since baseline as terms; one model per network or region in a single run.</p></details>
   </li>
   <li style="--k:var(--c-violet)">
    <span class="n">05</span><h3>Share</h3>
-   <p>Clean figures and tables for your paper, poster or slides, with names that say exactly what they show.</p>
-   <details><summary>For specialists</summary><p>SVG and 300 dpi PNG for every panel; tables also as CSV with unrounded numbers; publication heatmaps redrawn on white with a colour bar.</p></details>
+   <p>Figures and tables for papers, posters and slides, with file names that describe what each one shows.</p>
+   <details><summary>For specialists</summary><p>SVG and 300 dpi PNG for each panel; tables also as CSV with unrounded numbers; publication heatmaps redrawn on white with a colour bar.</p></details>
   </li>
  </ol>
+</section>
+
+<!-- ============ STUDY DESIGNS ============ -->
+<section class="in designs" id="designs">
+ <div class="head">
+  <p class="ey">Data handling</p>
+  <h2>Single session, multiple sessions <em>or longitudinal.</em></h2>
+  <p class="side">How visits are handled decides which comparisons are valid. You choose the design once, and the results and statistics follow it.</p>
+ </div>
+ <div class="d3">
+  <article>
+   <svg viewBox="0 0 200 90" aria-hidden="true"><g class="v"><text x="100" y="12">V1</text></g>
+    <g fill="var(--c-blue)"><circle cx="40" cy="40" r="7"/><circle cx="70" cy="40" r="7"/><circle cx="100" cy="40" r="7"/><circle cx="130" cy="40" r="7"/><circle cx="160" cy="40" r="7"/><circle cx="55" cy="68" r="7"/><circle cx="85" cy="68" r="7"/><circle cx="115" cy="68" r="7"/><circle cx="145" cy="68" r="7"/></g></svg>
+   <h3>Single session</h3>
+   <p>One visit, one row per person. Compare people with each other, for example by age or by a test score.</p>
+   <p class="tech">Cross-sectional · between-person statistics</p>
+  </article>
+  <article>
+   <svg viewBox="0 0 200 90" aria-hidden="true"><g class="v"><text x="40" y="12">V1</text><text x="100" y="12">V2</text><text x="160" y="12">V3</text></g>
+    <g fill="var(--c-amber)"><circle cx="28" cy="36" r="6"/><circle cx="52" cy="36" r="6"/><circle cx="28" cy="58" r="6"/><circle cx="52" cy="58" r="6"/><circle cx="40" cy="80" r="6"/>
+    <circle cx="88" cy="36" r="6"/><circle cx="112" cy="36" r="6"/><circle cx="100" cy="58" r="6"/><circle cx="112" cy="80" r="6"/>
+    <circle cx="148" cy="36" r="6"/><circle cx="172" cy="58" r="6"/><circle cx="160" cy="80" r="6"/></g></svg>
+   <h3>Multiple sessions</h3>
+   <p>Everyone available at each visit, so each visit can hold different people. Good for describing each visit.</p>
+   <p class="tech">Per-visit summaries · no between-visit test, and the app says why</p>
+  </article>
+  <article>
+   <svg viewBox="0 0 200 90" aria-hidden="true"><g class="v"><text x="40" y="12">V1</text><text x="100" y="12">V2</text><text x="160" y="12">V3</text></g>
+    <g stroke="var(--c-mint)" stroke-width="1.5" opacity=".45"><line x1="40" y1="36" x2="160" y2="36"/><line x1="40" y1="58" x2="160" y2="58"/><line x1="40" y1="80" x2="160" y2="80"/></g>
+    <g fill="var(--c-mint)"><circle cx="40" cy="36" r="6"/><circle cx="100" cy="36" r="6"/><circle cx="160" cy="36" r="6"/><circle cx="40" cy="58" r="6"/><circle cx="100" cy="58" r="6"/><circle cx="160" cy="58" r="6"/><circle cx="40" cy="80" r="6"/><circle cx="100" cy="80" r="6"/><circle cx="160" cy="80" r="6"/></g></svg>
+   <h3>Longitudinal</h3>
+   <p>Only the people seen at every chosen visit, so a change between visits is measured within the same people.</p>
+   <p class="tech">Paired tests with FDR correction · mixed models with a random intercept per person</p>
+  </article>
+ </div>
 </section>
 
 <!-- ============ WHAT IT CAN DO ============ -->
 <section class="in can" id="can">
  <div class="head">
   <p class="ey">What it can do</p>
-  <h2>Questions you can answer <em>this afternoon.</em></h2>
-  <p class="side">Each of these used to be its own project. Here each is a few clicks inside the same study.</p>
+  <h2>Questions you can <em>explore.</em></h2>
+  <p class="side">Some examples of what the app is set up to look at, all within the same study.</p>
  </div>
  <div class="qs">
   <article>
-   <p class="q">“Does my finding hold if I draw the brain areas differently?”</p>
-   <p class="a">Put two atlases’ versions of an area side by side. If a connection only appears in one, you know before a reviewer does.</p>
-   <p class="path">Choose areas → add a row → Results</p>
+   <p class="q">“Does my finding depend on how the brain areas are drawn?”</p>
+   <p class="a">Put two atlases’ versions of an area side by side. If a connection appears with one definition and not the other, that is worth knowing.</p>
+   <p class="path">Choose areas → add a case → Results</p>
   </article>
   <article>
-   <p class="q">“Is this connection changing over four visits in the same people?”</p>
-   <p class="a">Tick the visits, keep only people seen at every one, and read the tested change straight off the chart.</p>
-   <p class="path">Results → Visits → Same subjects</p>
+   <p class="q">“Is this connection changing over visits in the same people?”</p>
+   <p class="a">Use longitudinal handling to keep only people seen at every visit, and read the paired test on the chart.</p>
+   <p class="path">Results → Visits → Longitudinal</p>
   </article>
   <article>
-   <p class="q">“Do people with a lower memory score lose more volume?”</p>
-   <p class="a">Split people by any score and watch each group change side by side, or model it directly.</p>
+   <p class="q">“Do groups split by a memory score change differently?”</p>
+   <p class="a">Split people by a score and view each group’s change side by side, or include the score in a model.</p>
    <p class="path">Results → Anatomical → split by score</p>
   </article>
   <article>
    <p class="q">“Where in the whole brain is something changing?”</p>
-   <p class="a">Search the whole brain without choosing areas first, then click a hot spot to see where it is and how fast it changes.</p>
+   <p class="a">Search the whole brain without choosing areas first, then click a spot to see where it is and how it changes.</p>
    <p class="path">Results → Anatomical → whole brain</p>
   </article>
   <article>
-   <p class="q">“Does age or sex explain it?”</p>
-   <p class="a">Pick the outcome, tick age, sex and years since the first visit. One model per brain area, in one run.</p>
+   <p class="q">“Is it related to age or sex?”</p>
+   <p class="a">Pick the outcome and tick age, sex and time since baseline. One model per region can be run together.</p>
    <p class="path">Linear Mixed Models → tick terms</p>
   </article>
   <article>
-   <p class="q">“Who is actually in my study?”</p>
-   <p class="a">Filter by visit, age, sex, site or test score and see the people, the gaps and the charts update at once.</p>
+   <p class="q">“Who is in my study?”</p>
+   <p class="a">Filter by visit, age, sex, site or test score; the table and charts update with the filter.</p>
    <p class="path">Cohort → Filters</p>
   </article>
  </div>
 </section>
 
-<!-- ============ HOW EASY ============ -->
+<!-- ============ HOW IT WORKS ============ -->
 <section class="in ease" id="ease">
  <div class="head">
-  <p class="ey">How easy it is</p>
-  <h2>Four clicks <em>to a figure.</em></h2>
-  <p class="side">An example run, from choosing areas to a finished figure. Press a step, or let it play.</p>
+  <p class="ey">How it works</p>
+  <h2>From brain areas <em>to a figure.</em></h2>
+  <p class="side">An example run in four steps. Press a step, or let it play.</p>
  </div>
 
  <div class="demo" data-demo>
   <ol class="dsteps" role="tablist" aria-label="Example steps">
-   <li><button role="tab" aria-selected="true" aria-controls="sc1" id="st1"><span>1</span>Click the areas on the brain</button></li>
-   <li><button role="tab" aria-selected="false" aria-controls="sc2" id="st2" tabindex="-1"><span>2</span>Tick the visits</button></li>
-   <li><button role="tab" aria-selected="false" aria-controls="sc3" id="st3" tabindex="-1"><span>3</span>Read the tested result</button></li>
+   <li><button role="tab" aria-selected="true" aria-controls="sc1" id="st1"><span>1</span>Choose the brain areas</button></li>
+   <li><button role="tab" aria-selected="false" aria-controls="sc2" id="st2" tabindex="-1"><span>2</span>Choose the data handling</button></li>
+   <li><button role="tab" aria-selected="false" aria-controls="sc3" id="st3" tabindex="-1"><span>3</span>Read the result</button></li>
    <li><button role="tab" aria-selected="false" aria-controls="sc4" id="st4" tabindex="-1"><span>4</span>Save the figure</button></li>
   </ol>
 
@@ -212,7 +247,7 @@
        <tr><td><i style="background:var(--c-blue)"></i>Substantia nigra</td><td class="f">SN_L</td><td class="f pulse">SN_R</td></tr>
        <tr><td><i style="background:var(--c-mint)"></i>Basal nucleus</td><td class="f">NbM_L</td><td class="e">click brain…</td></tr>
       </table>
-      <p class="ok">✓ Saved. Every page now uses these areas.</p>
+      <p class="ok">✓ Saved. Other pages use these areas.</p>
      </div>
      <svg class="sc-r" viewBox="0 0 240 200" aria-hidden="true">
       <ellipse cx="120" cy="100" rx="98" ry="80" fill="#fff" stroke="#CFCAC0"/>
@@ -227,19 +262,19 @@
 
     <div class="sc" id="sc2" role="tabpanel" aria-labelledby="st2" hidden>
      <div class="sc-l">
+      <p class="lbl">Data handling</p>
+      <div class="seg"><span>Single session</span><span>Multiple sessions</span><span class="on">Longitudinal</span></div>
       <p class="lbl">Visits</p>
       <div class="chips"><span class="chip on">V1</span><span class="chip on">V2</span><span class="chip on">V3</span><span class="chip">V4</span></div>
-      <p class="lbl">Who</p>
-      <div class="seg"><span>All subjects</span><span class="on">Same subjects</span></div>
-      <p class="ok">✓ Only people seen at every ticked visit. Paired tests switched on.</p>
+      <p class="ok">✓ Only people seen at V1, V2 and V3. Paired tests on.</p>
      </div>
      <div class="sc-r note">
-      <p>One switch makes every panel use the same people, so a change between visits is a real change, not a different crowd.</p>
+      <p>Longitudinal handling makes every panel use the same people, so a change between visits is measured within people.</p>
      </div>
     </div>
 
     <div class="sc" id="sc3" role="tabpanel" aria-labelledby="st3" hidden>
-     <svg class="chart" viewBox="0 0 420 220" role="img" aria-label="Illustration: a connection's strength at three visits, with stars marking tested changes">
+     <svg class="chart" viewBox="0 0 420 220" role="img" aria-label="Illustration: a connection's strength at three visits, with brackets marking tested changes">
       <line x1="50" y1="180" x2="400" y2="180" stroke="#CFCAC0"/>
       <line x1="50" y1="30" x2="50" y2="180" stroke="#CFCAC0"/>
       <text x="44" y="60" text-anchor="end" class="tk">0.4</text><text x="44" y="120" text-anchor="end" class="tk">0.2</text><text x="44" y="180" text-anchor="end" class="tk">0</text>
@@ -250,21 +285,21 @@
       <path d="M110 40v-8h115v8" fill="none" stroke="var(--ink)"/><text x="167" y="28" text-anchor="middle" class="st">ns</text>
       <path d="M110 24v-8h230v8" fill="none" stroke="var(--ink)"/><text x="225" y="12" text-anchor="middle" class="st">★ q = .01</text>
      </svg>
-     <p class="cap">Illustration only, not a real result. Stars are corrected for many comparisons (FDR).</p>
+     <p class="cap">Illustration only, not a real result. Stars mark FDR-corrected tests.</p>
     </div>
 
     <div class="sc" id="sc4" role="tabpanel" aria-labelledby="st4" hidden>
      <div class="sc-l">
       <p class="lbl">Save figure</p>
       <ul class="files">
-       <li><span class="ext">SVG</span>connectivity_across-visits_HC-SN_same-subjects.svg</li>
-       <li><span class="ext">PNG</span>connectivity_across-visits_HC-SN_same-subjects.png <em>300 dpi</em></li>
+       <li><span class="ext">SVG</span>connectivity_across-visits_HC-SN.svg</li>
+       <li><span class="ext">PNG</span>connectivity_across-visits_HC-SN.png <em>300 dpi</em></li>
        <li><span class="ext">CSV</span>paired-tests_HC-SN.csv <em>unrounded</em></li>
       </ul>
-      <p class="ok">✓ In your Downloads. Names say what each file shows.</p>
+      <p class="ok">✓ Saved to your Downloads.</p>
      </div>
      <div class="sc-r note">
-      <p>Paste straight into a slide or a manuscript. It stays sharp at the size you saw on screen.</p>
+      <p>File names record what each figure shows, so they are easy to find later.</p>
      </div>
     </div>
 
@@ -273,18 +308,18 @@
  </div>
 </section>
 
-<!-- ============ TRUST ============ -->
+<!-- ============ CHECKS ============ -->
 <section class="in trust" id="trust">
  <div class="head">
-  <p class="ey">Results you can stand behind</p>
-  <h2>Fast, and <em>careful.</em></h2>
-  <p class="side">Speed is no use if you cannot trust the numbers. The checks a careful colleague would make are built in, and they are on by default.</p>
+  <p class="ey">Built to be checked</p>
+  <h2>Quicker, <em>and open to checking.</em></h2>
+  <p class="side">Saving time only helps if you can check the results. The app tries to make each step visible.</p>
  </div>
  <div class="t4">
-  <div><h3>One source of truth</h3><p>The app runs the same analysis code you could run yourself, so the number on screen and the number in the file cannot disagree.</p></div>
-  <div><h3>A second opinion, built in</h3><p>See any result through several atlases at once. A finding that only one map shows is easy to spot.</p></div>
-  <div><h3>Honest statistics</h3><p>Tests are corrected for many comparisons. When a test would not be valid, the app says why and does not draw it.</p></div>
-  <div><h3>Nothing hidden</h3><p>Every step shows its settings and the exact command behind it. Methods are drawn as simple diagrams in plain words.</p></div>
+  <div><h3>Same code as the scripts</h3><p>The app runs the project’s analysis scripts, not separate code, so on-screen and saved numbers come from the same source.</p></div>
+  <div><h3>Compare definitions</h3><p>View a result under different atlases to see whether it depends on how an area is drawn.</p></div>
+  <div><h3>Corrected statistics</h3><p>Multiple comparisons are FDR-corrected. Where a test would not be valid for the design, it is not drawn and a note says why.</p></div>
+  <div><h3>Visible settings</h3><p>Processing steps show their settings and commands. Methods are described in plain language with diagrams.</p></div>
  </div>
 </section>
 
@@ -293,27 +328,27 @@
  <div class="w2">
   <div>
    <p class="ey">Anywhere</p>
-   <h2>Your study, <em>on any screen.</em></h2>
+   <h2>Works in <em>a browser.</em></h2>
   </div>
   <ul>
-   <li><b>Laptop, tablet or phone.</b> Sign in from any browser. Nothing to install.</li>
+   <li><b>Laptop, tablet or phone.</b> Sign in from a browser.</li>
    <li><b>Your own space.</b> Each account keeps its own settings and choices.</li>
-   <li><b>Long jobs keep running.</b> Start one, close the lid, check back later.</li>
-   <li><b>Help where you need it.</b> A built-in guide, a glossary of every term, and the key papers.</li>
+   <li><b>Long jobs run on the server.</b> Check on them later, from any device.</li>
+   <li><b>Help inside the app.</b> A guide, a glossary of terms, and key papers.</li>
   </ul>
  </div>
 </section>
 
 <section class="in end">
  <div class="band">
-  <h2>Spend your time on <em>the science.</em></h2>
-  <div><p>Sign in with your own account, from any device. No account yet? Ask for one.</p>
+  <h2>Try it on <em>your study.</em></h2>
+  <div><p>Sign in with your account, from any device. No account yet? Ask for one.</p>
   <a class="btn light" href="https://app.parcellscope.com/" target="_blank" rel="noopener">Access App</a></div>
  </div>
 </section>
 </main>
 
-<footer><div class="in"><span>parcellscope · brain imaging analysis, without the scripting</span><span>Brain shape: MNI152 template and Harvard-Oxford atlas, from FSL</span></div></footer>
+<footer><div class="in"><span>parcellscope · brain imaging analysis in one place</span><span>Brain shape: MNI152 template and Harvard-Oxford atlas, from FSL</span></div></footer>
 </div>
 </body>
 </html>
