@@ -13,13 +13,20 @@ private repository.
 | `index.html` | the page: all text and the links |
 | `site.css` | colours, fonts and layout (phone to wide monitor) |
 | `brain.js` | the rotating 3D brain in the top section; drag to turn it, double-click to reset |
+| `site.js` | the "How easy it is" demo: four steps that play in turn; clicking a step pauses it |
 | `favicon.svg` | the browser-tab icon |
 | `.nojekyll` | tells GitHub Pages to serve the files as they are |
 | `CNAME` | the custom domain, `parcellscope.com`; deleting it takes the site back to the github.io address |
 
-The look (since 2026-12-14) is "Observatory": near-black background, amber accent, Instrument Serif
-headings over Inter, using the full screen width. Colours are set once at the top of `site.css`;
-`brain.js` takes the brain's colours from there.
+The look (since 2026-12-28) is "Lab paper": warm off-white background, near-black ink and five
+signal colours, Bricolage Grotesque headings over Inter, IBM Plex Mono for the specialist detail.
+Colours are set once at the top of `site.css`; `brain.js` takes the brain's colours from there.
+(It replaced the dark "Observatory" look of 2026-12-14.)
+
+The page tells one story, top to bottom: what the app is, where the time goes (the usual way vs.
+parcellscope, job by job), what it does (five steps, each with a "For specialists" fold-out), the
+questions it answers, a four-step demo, why the results can be trusted, and use on any device.
+No figures about time saved are given: the saving is shown by comparison, not invented numbers.
 
 Plain static files with no build step. A change pushed to `main` is live a minute or two later.
 
