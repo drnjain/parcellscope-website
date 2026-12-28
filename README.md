@@ -19,9 +19,10 @@ private repository.
 | `.nojekyll` | tells GitHub Pages to serve the files as they are |
 | `CNAME` | the custom domain, `parcellscope.com`; deleting it takes the site back to the github.io address |
 
-The look (since 2026-12-28) is "Lab paper": warm off-white background, near-black ink and five
-signal colours, Bricolage Grotesque headings over Inter, IBM Plex Mono for the specialist detail.
-Colours are set once at the top of `site.css`; `brain.js` takes the brain's colours from there.
+The look (since 2026-12-28) is "Journal", taken from design B: cream paper, near-black ink, thin
+rules and a deep-teal accent (rust, green, gold and plum for data), Newsreader serif headings over
+Inter, IBM Plex Mono for the specialist detail. Colours are set once at the top of `site.css`;
+`brain.js` takes the brain's colours from there.
 (It replaced the dark "Observatory" look of 2026-12-14.)
 
 The page tells one story, top to bottom: what the app is, where the time goes (the usual way vs.
