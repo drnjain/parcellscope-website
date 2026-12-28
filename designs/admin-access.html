@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Design · Access requests (admin) · parcellscope</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../site.css">
+<style>
+/* A clickable design for the app's admin side. Example data only; nothing here talks to a server. */
+.banner{background:#FFF6E8;border-bottom:1px solid #EAD9B8;font-size:13.5px;color:#6B5420}
+.banner .in{padding-top:10px;padding-bottom:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.app{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:calc(100vh - 110px)}
+.rail{border-right:1px solid var(--line);padding:20px 14px;background:#F6F3EB}
+.rail .who{font:500 12px var(--mono);color:var(--t3);letter-spacing:.06em;text-transform:uppercase;padding:0 10px 12px}
+.rail button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;border-radius:2px;font-size:14.5px;color:var(--t2);cursor:pointer}
+.rail button[aria-selected="true"]{background:var(--ink);color:#fff}
+.rail button:focus-visible{outline:2px solid var(--c-blue)}
+.rail .cnt{font:500 11px var(--mono);background:var(--c-coral);color:#fff;border-radius:2px;padding:1px 6px}
+.rail .dim{opacity:.55;cursor:default}
+.main{padding:24px clamp(18px,3vw,40px) 48px;min-width:0}
+.main h1{font-size:clamp(30px,3vw,42px);line-height:1.05}
+.main .sub{margin-top:6px;color:var(--t2);font:400 18px/1.5 var(--head)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line);margin:18px 0}
+.kpis div{padding:12px 16px 12px 0}.kpis div+div{padding-left:16px;border-left:1px solid var(--line)}
+.kpis b{display:block;font:400 38px/1 var(--head);color:var(--c-blue)}
+.kpis span{font-size:13px;color:var(--t2)}
+.bar2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+.bar2 .seg{border:1px solid var(--line);padding:3px;border-radius:2px;display:inline-flex}
+.bar2 .seg button{all:unset;cursor:pointer;padding:6px 12px;font-size:13.5px;color:var(--t2);border-radius:2px}
+.bar2 .seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.bar2 input{font:14px Inter,sans-serif;padding:8px 10px;border:1px solid var(--line);border-radius:2px;min-width:220px;background:#fff}
+.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:1100px){.split{grid-template-columns:1fr}.app{grid-template-columns:1fr}.rail{display:flex;gap:6px;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}.rail .who{display:none}.rail button{width:auto;white-space:nowrap;gap:8px}}
+table.req{width:100%;border-collapse:collapse;font-size:14px;background:var(--paper);border-top:1.5px solid var(--ink)}
+.req th{text-align:left;font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--t3);padding:10px 10px;border-bottom:1px solid var(--line)}
+.req td{padding:12px 10px;border-bottom:1px solid var(--line2);vertical-align:top}
+.req tbody tr{cursor:pointer}
+.req tbody tr:hover{background:#F8F5EE}
+.req tbody tr.sel{background:#EEF4F2;box-shadow:inset 3px 0 0 var(--c-blue)}
+.req td b{display:block;font-weight:600}
+.req td small{color:var(--t3)}
+.pill{display:inline-block;font:500 11px var(--mono);letter-spacing:.04em;padding:2px 7px;border-radius:2px;border:1px solid}
+.pill.pending{color:#8A6510;border-color:#E2C97E;background:#FFF8E1}
+.pill.approved{color:#1F6B4B;border-color:#A9D3BE;background:#EEF7F2}
+.pill.declined{color:#8A3A1E;border-color:#E0B3A0;background:#FBF0EB}
+.pill.admin{color:#fff;background:var(--ink);border-color:var(--ink)}
+.pill.user{color:var(--ink);border-color:var(--line);background:#fff}
+.detail{background:var(--paper);border:1px solid var(--line);border-top:1.5px solid var(--ink);padding:20px 22px;position:sticky;top:84px}
+.detail h2{font-size:28px;line-height:1.1}
+.detail .meta{margin-top:4px;font-size:13.5px;color:var(--t3)}
+.dl{display:grid;grid-template-columns:130px 1fr;gap:6px 14px;margin:16px 0;font-size:14px}
+.dl dt{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--t3);padding-top:2px}
+.dl dd{margin:0;color:var(--ink)}
+.needs{display:flex;flex-wrap:wrap;gap:6px}
+.needs span{font:12px var(--mono);padding:3px 8px;border:1px solid var(--line);border-radius:2px;color:var(--t2)}
+.sect{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.sect h3{font-size:20px;margin-bottom:10px}
+.rights{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;margin-top:10px;font-size:13.5px}
+.rights label{display:flex;gap:8px;align-items:flex-start;color:var(--t2)}
+.rights input{accent-color:var(--c-blue);margin-top:3px}
+.rights .lock{color:var(--t3)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.site .btn.decline{background:transparent;color:var(--c-coral);box-shadow:inset 0 0 0 1px var(--c-coral)}
+.site .btn.decline:hover{background:var(--c-coral);color:#fff}
+.site .btn::after{content:none}
+.note{margin-top:12px;font-size:13px;color:var(--t3)}
+.empty{padding:40px 0;color:var(--t3);text-align:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--ink);color:#fff;padding:12px 18px;border-radius:2px;font-size:14px;transition:all .25s;z-index:50}
+.toast.on{opacity:1;transform:translateX(-50%)}
+/* sign-in page preview */
+.login-wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+@media (max-width:900px){.login-wrap{grid-template-columns:1fr}}
+.login{max-width:420px;margin:0 auto;width:100%;background:var(--paper);border:1px solid var(--line);border-top:1.5px solid var(--ink);padding:28px}
+.login .brand{font-size:28px;display:block;text-align:center}
+.login h3{text-align:center;margin:8px 0 18px;font-size:22px}
+.login .field{margin-bottom:12px}
+.login .btn{width:100%;justify-content:center}
+.login .alt{text-align:center;margin-top:14px;font-size:14px;color:var(--t2)}
+.cap2{text-align:center;font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--t3);margin-bottom:10px}
+.msg{border-left:3px solid var(--c-amber);background:#FFFBF0;padding:10px 12px;font-size:13.5px;color:var(--t2);margin-bottom:14px}
+.msg b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="site">
+<div class="banner"><div class="in"><span class="proto">Design</span> This shows how the app’s admin side could look. The requests are made-up examples, and the buttons only change this page.</div></div>
+
+<header class="top"><div class="in">
+ <a class="brand" href="../index.html">parcellscope</a>
+ <nav aria-label="Design pages"><a href="../request-access.html">Request access page</a><a href="../contact.html">Contact page</a></nav>
+ <span class="pill admin" style="margin-left:8px">signed in: admin</span>
+</div></header>
+
+<div class="app">
+ <aside class="rail" role="tablist" aria-label="Admin">
+  <p class="who">Administration</p>
+  <button role="tab" aria-selected="true" data-view="requests">Access requests <span class="cnt" id="c-pend">0</span></button>
+  <button role="tab" aria-selected="false" data-view="accounts">Accounts</button>
+  <button role="tab" aria-selected="false" data-view="login">Sign-in page</button>
+  <button class="dim" tabindex="-1" aria-disabled="true">Sign-ins (exists)</button>
+ </aside>
+
+ <main class="main">
+
+  <!-- ===== Access requests ===== -->
+  <section data-panel="requests">
+   <h1>Access <em>requests</em></h1>
+   <p class="sub">People who asked for an account. Nobody can sign in until you approve them and choose their rights.</p>
+   <div class="kpis"><div><b id="k-p">0</b><span>waiting for you</span></div><div><b id="k-a">0</b><span>approved</span></div><div><b id="k-d">0</b><span>declined</span></div><div><b id="k-acc">0</b><span>accounts in total</span></div></div>
+   <div class="bar2">
+    <div class="seg" role="group" aria-label="Show">
+     <button aria-pressed="true" data-f="pending">Waiting</button><button aria-pressed="false" data-f="approved">Approved</button><button aria-pressed="false" data-f="declined">Declined</button><button aria-pressed="false" data-f="all">All</button>
+    </div>
+    <input type="search" id="q" placeholder="Search name, email or institution" aria-label="Search requests">
+   </div>
+   <div class="split">
+    <div><table class="req"><thead><tr><th>Person</th><th>Asked for</th><th>Sent</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="detail" id="detail"><p class="empty">Choose a request to review it.</p></div>
+   </div>
+  </section>
+
+  <!-- ===== Accounts ===== -->
+  <section data-panel="accounts" hidden>
+   <h1>Accounts</h1>
+   <p class="sub">Everyone who can sign in, with their rights. Approving a request adds the person here.</p>
+   <table class="req" style="margin-top:18px"><thead><tr><th>Username</th><th>Name</th><th>Role</th><th>Access until</th><th>Approved</th></tr></thead><tbody id="acc"></tbody></table>
+  </section>
+
+  <!-- ===== Sign-in page preview ===== -->
+  <section data-panel="login" hidden>
+   <h1>The sign-in <em>page</em></h1>
+   <p class="sub">What a person sees at app.parcellscope.com: a link to ask for access, and a clear message while their request waits.</p>
+   <div class="login-wrap" style="margin-top:22px">
+    <div><p class="cap2">Everyone</p>
+     <div class="login"><span class="brand">parcellscope</span><h3>Sign in</h3>
+      <div class="field"><label>Username</label><input disabled></div>
+      <div class="field"><label>Password</label><input type="password" disabled></div>
+      <button class="btn" type="button" disabled>Sign in</button>
+      <p class="alt">No account? <a href="../request-access.html">Request access</a></p></div></div>
+    <div><p class="cap2">Someone whose request is waiting</p>
+     <div class="login"><span class="brand">parcellscope</span><h3>Sign in</h3>
+      <div class="msg"><b>Your request is waiting for approval.</b> You can sign in with these details once an administrator approves it.</div>
+      <div class="field"><label>Username</label><input value="example.user" disabled></div>
+      <div class="field"><label>Password</label><input type="password" value="••••••••••••" disabled></div>
+      <button class="btn" type="button" disabled>Sign in</button>
+      <p class="alt"><a href="../request-access.html">Check my request</a></p></div></div>
+   </div>
+  </section>
+ </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+</div>
+
+<script>
+(function(){
+/* Made-up example requests (fictional people). */
+const today=new Date();const ago=d=>{const x=new Date(today);x.setDate(x.getDate()-d);return x};
+const fmt=d=>d.toLocaleDateString(undefined,{day:'numeric',month:'short'});
+const NEEDS={view:'results & figures',models:'models & comparisons',areas:'own brain areas',prepare:'prepare & process data'};
+let R=[
+ {id:1,name:'Dr. Alex Morgan',email:'alex.morgan@example.edu',org:'Example University',role:'Principal investigator',user:'amorgan',needs:['view','models','areas'],why:'Ageing study comparing hippocampal connectivity across visits; would like to check our results against several atlases.',dua:true,sent:ago(1),status:'pending'},
+ {id:2,name:'Sam Lee',email:'s.lee@example.org',org:'Example Institute',role:'PhD student',user:'samlee',needs:['view','models'],why:'Thesis chapter on behaviour and brain structure over time.',dua:true,sent:ago(2),status:'pending'},
+ {id:3,name:'Jordan Patel',email:'jpatel@example.edu',org:'Example Hospital',role:'Research staff',user:'jpatel',needs:['view','prepare'],why:'Will help prepare the new downloads and run the processing for the lab.',dua:true,sent:ago(4),status:'pending'},
+ {id:4,name:'Chris Novak',email:'c.novak@example.com',org:'—',role:'Other',user:'cnovak',needs:['view'],why:'Interested in trying it.',dua:false,sent:ago(6),status:'pending'},
+ {id:5,name:'Taylor Brooks',email:'t.brooks@example.edu',org:'Example University',role:'Postdoctoral researcher',user:'tbrooks',needs:['view','models'],why:'Longitudinal connectivity analysis.',dua:true,sent:ago(12),status:'approved',grant:'user',until:'',decided:ago(11)},
+];
+let ACC=[{user:'admin',name:'Administrator',grant:'admin',until:'',decided:null},{user:'tbrooks',name:'Taylor Brooks',grant:'user',until:'',decided:ago(11)}];
+let filter='pending',selId=null;
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+function counts(){const c=s=>R.filter(r=>r.status===s).length;$('#k-p').textContent=c('pending');$('#k-a').textContent=c('approved');$('#k-d').textContent=c('declined');$('#k-acc').textContent=ACC.length;$('#c-pend').textContent=c('pending');}
+function rows(){
+ const q=$('#q').value.trim().toLowerCase();
+ const list=R.filter(r=>(filter==='all'||r.status===filter)&&(!q||[r.name,r.email,r.org].join(' ').toLowerCase().includes(q)));
+ $('#rows').innerHTML=list.length?list.map(r=>`<tr data-id="${r.id}" class="${r.id===selId?'sel':''}" tabindex="0"><td><b>${esc(r.name)}</b><small>${esc(r.org)} · ${esc(r.role)}</small></td><td><small>${r.needs.map(n=>NEEDS[n]).join(', ')}</small></td><td>${fmt(r.sent)}</td><td><span class="pill ${r.status}">${r.status==='pending'?'waiting':r.status}</span></td></tr>`).join(''):`<tr><td colspan="4" class="empty">Nothing here.</td></tr>`;
+ document.querySelectorAll('#rows tr[data-id]').forEach(tr=>{const go=()=>{selId=+tr.dataset.id;rows();detail()};tr.onclick=go;tr.onkeydown=e=>{if(e.key==='Enter')go()}});
+}
+function suggested(r){return r.needs.includes('prepare')?'admin':'user'}
+function detail(){
+ const r=R.find(x=>x.id===selId),d=$('#detail');
+ if(!r){d.innerHTML='<p class="empty">Choose a request to review it.</p>';return}
+ const sug=suggested(r);
+ let h=`<h2>${esc(r.name)}</h2><p class="meta">Sent ${fmt(r.sent)} · wants the username <b>${esc(r.user)}</b></p>
+ <dl class="dl"><dt>Email</dt><dd>${esc(r.email)}</dd><dt>Institution</dt><dd>${esc(r.org)}</dd><dt>Role</dt><dd>${esc(r.role)}</dd>
+ <dt>Needs to</dt><dd><div class="needs">${r.needs.map(n=>`<span>${NEEDS[n]}</span>`).join('')}</div></dd>
+ <dt>Purpose</dt><dd>${esc(r.why)}</dd>
+ <dt>Data agreement</dt><dd>${r.dua?'<span class="pill approved">confirmed</span>':'<span class="pill declined">not confirmed</span>'}</dd></dl>`;
+ if(r.status==='pending'){
+  h+=`<div class="sect"><h3>Rights to give</h3>
+  <div class="roles">
+   <label><input type="radio" name="grant" value="user" ${sug==='user'?'checked':''}><span><b>User</b>Overview, Cohort, Combining Regions, Results, Linear Mixed Models, Literature, Help. Own settings.</span></label>
+   <label><input type="radio" name="grant" value="admin" ${sug==='admin'?'checked':''}><span><b>Administrator</b>Everything, plus Prepare Data, processing, Setup, Sign-ins and accounts.</span></label>
+  </div>
+  <p class="note">Suggested from what they said they need: <b>${sug==='admin'?'Administrator':'User'}</b>. ${sug==='admin'?'Preparing data needs administrator rights.':''}</p>
+  <div class="fgrid" style="margin-top:12px">
+   <div class="field"><label for="until">Access until <i>(optional)</i></label><input type="date" id="until"></div>
+   <div class="field"><label for="memo">Note to yourself <i>(optional)</i></label><input id="memo" placeholder="e.g. lab of Dr. Morgan"></div>
+   <div class="field full"><label for="reason">Reason, if you decline <i>(shown to them)</i></label><input id="reason" placeholder="e.g. not covered by the data agreement"></div>
+  </div>
+  ${r.dua?'':'<div class="msg" style="margin-top:12px"><b>The data agreement is not confirmed.</b> Check it before approving.</div>'}
+  <div class="acts"><button class="btn" id="ok">Approve and create account</button><button class="btn decline" id="no">Decline</button></div>
+  <p class="note">Approving turns on the username and password they chose. They can sign in straight away; no email is sent.</p></div>`;
+ }else{
+  h+=`<div class="sect"><h3>${r.status==='approved'?'Approved':'Declined'} on ${fmt(r.decided)}</h3>${r.status==='approved'?`<p>Account <b>${esc(r.user)}</b> as <span class="pill ${r.grant}">${r.grant}</span>${r.until?' until '+esc(r.until):''}.</p>`:`<p>${esc(r.reason||'No reason given.')}</p>`}</div>`;
+ }
+ d.innerHTML=h;
+ const ok=$('#ok'),no=$('#no');
+ if(ok)ok.onclick=()=>{const g=document.querySelector('input[name="grant"]:checked').value;r.status='approved';r.grant=g;r.until=$('#until').value;r.decided=new Date();
+  ACC.push({user:r.user,name:r.name,grant:g,until:r.until,decided:r.decided});toast(`${r.name} can now sign in as ${r.user} (${g}).`);refresh()};
+ if(no)no.onclick=()=>{r.status='declined';r.reason=($('#reason').value.trim()||'No reason given.');r.decided=new Date();toast(`Request from ${r.name} declined.`);refresh()};
+}
+function accounts(){$('#acc').innerHTML=ACC.map(a=>`<tr><td><b>${esc(a.user)}</b></td><td>${esc(a.name)}</td><td><span class="pill ${a.grant}">${a.grant}</span></td><td>${a.until?esc(a.until):'<small>no end date</small>'}</td><td>${a.decided?fmt(a.decided):'<small>first start</small>'}</td></tr>`).join('')}
+function refresh(){counts();rows();detail();accounts()}
+document.querySelectorAll('.bar2 .seg button').forEach(b=>b.onclick=()=>{filter=b.dataset.f;document.querySelectorAll('.bar2 .seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));rows()});
+$('#q').oninput=rows;
+document.querySelectorAll('.rail [data-view]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.rail [data-view]').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==b.dataset.view)});
+selId=1;refresh();
+})();
+</script>
+</body>
+</html>

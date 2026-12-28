@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Request access · parcellscope</title>
+<meta name="description" content="Request an account for the parcellscope app. An administrator reviews each request and sets its rights.">
+<meta name="theme-color" content="#FBF9F4">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="site">
+
+<header class="top"><div class="in">
+ <a class="brand" href="index.html" aria-label="parcellscope, home">parcellscope</a>
+ <nav aria-label="Sections">
+  <a href="index.html#time">Save time</a><a href="index.html#does">What it does</a><a href="index.html#designs">Study designs</a><a href="index.html#ease">How it works</a><a href="contact.html">Contact</a>
+ </nav>
+ <a class="btn sm" href="https://app.parcellscope.com/" target="_blank" rel="noopener">Access App</a>
+</div></header>
+
+<main>
+<section class="in page-hero">
+ <p class="ey">Request access</p>
+ <h1>Ask for an <em>account.</em></h1>
+ <p class="lead">Choose your username and password now. An administrator reviews your request and sets what you can use. Once it is approved, you sign in with the details you chose.</p>
+ <div class="flow3" aria-label="How access works">
+  <div><b>1</b><h3>You ask</h3><p>Fill in this form, with a username and password of your choice.</p></div>
+  <div><b>2</b><h3>An administrator reviews</h3><p>They check the request and choose your rights. Until then, the account cannot sign in.</p></div>
+  <div><b>3</b><h3>You sign in</h3><p>Once approved, use Access App with your username and password.</p></div>
+ </div>
+</section>
+
+<section class="in cols">
+ <div class="card">
+  <div class="tabs2" role="tablist" aria-label="Request or check">
+   <button role="tab" aria-selected="true" aria-controls="p-req" id="t-req">New request</button>
+   <button role="tab" aria-selected="false" aria-controls="p-chk" id="t-chk" tabindex="-1">Check my request</button>
+  </div>
+
+  <form id="p-req" role="tabpanel" aria-labelledby="t-req" novalidate>
+   <div class="fgrid">
+    <div class="field"><label for="n">Full name</label><input id="n" autocomplete="name" required></div>
+    <div class="field"><label for="e">Work email</label><input id="e" type="email" autocomplete="email" required><p class="hintx">Used only about this request.</p></div>
+    <div class="field"><label for="o">Institution</label><input id="o" autocomplete="organization" required></div>
+    <div class="field"><label for="r">Your role</label>
+     <select id="r" required><option value="">Choose…</option><option>Principal investigator</option><option>Postdoctoral researcher</option><option>PhD student</option><option>Research staff</option><option>Collaborator</option><option>Other</option></select></div>
+
+    <div class="field full"><span class="lab">What do you need to do?</span>
+     <div class="checks-in">
+      <label><input type="checkbox" name="need" value="view" checked> Look at results and figures</label>
+      <label><input type="checkbox" name="need" value="models"> Run mixed models and comparisons</label>
+      <label><input type="checkbox" name="need" value="areas"> Define my own brain areas</label>
+      <label><input type="checkbox" name="need" value="prepare"> Prepare data and run processing</label>
+     </div>
+     <p class="hintx">This helps the administrator choose your rights; they make the final choice.</p></div>
+
+    <div class="field full"><label for="why">Purpose</label><textarea id="why" required placeholder="Your project, and how you plan to use the app."></textarea></div>
+
+    <div class="field"><label for="u">Username</label><input id="u" autocomplete="username" required pattern="[a-z0-9._-]{3,32}"><p class="hintx">3 to 32 characters: lower-case letters, numbers, . _ -</p></div>
+    <div class="field"><label for="pw">Password</label><input id="pw" type="password" autocomplete="new-password" required minlength="12"><p class="hintx">At least 12 characters. Stored only as a secure hash.</p></div>
+
+    <div class="field full">
+     <label class="agree"><input type="checkbox" id="dua" required> I have, or am covered by, the data use agreement for the study data I will see.</label>
+    </div>
+   </div>
+   <div class="form-foot">
+    <p>Your account stays locked until an administrator approves it. You can check its status here at any time.</p>
+    <button class="btn" type="submit">Send request</button>
+   </div>
+   <div class="done" id="sent" role="status">
+    <b>Request received: waiting for approval.</b>
+    <p><span class="proto">Prototype</span> This form is not connected to the app yet, so nothing was stored. Once connected, use “Check my request” with your username to follow it.</p>
+   </div>
+  </form>
+
+  <form id="p-chk" role="tabpanel" aria-labelledby="t-chk" hidden novalidate>
+   <div class="fgrid">
+    <div class="field full"><label for="cu">Username you chose</label><input id="cu" autocomplete="username" required></div>
+   </div>
+   <div class="form-foot"><p>Shows whether your request is waiting, approved or declined.</p><button class="btn" type="submit">Check</button></div>
+   <div id="st" hidden>
+    <div class="status" role="status"><div><b>Waiting for approval</b><p>Sent on <span id="st-d"></span>. An administrator has not reviewed it yet. <span class="proto">Prototype</span> example status only.</p></div></div>
+   </div>
+  </form>
+ </div>
+
+ <aside class="aside">
+  <div class="blk">
+   <h2>The two kinds of <em>account</em></h2>
+   <ol>
+    <li><span><b>User.</b> Overview, Cohort, Combining Regions, Results, Linear Mixed Models, Literature and Help, each with your own settings.</span></li>
+    <li><span><b>Administrator.</b> Everything a user has, plus preparing data, processing, setup and managing accounts.</span></li>
+   </ol>
+   <p>Most people need a user account.</p>
+  </div>
+  <div class="blk">
+   <h2>Your details</h2>
+   <p>Requests are kept on the app’s own server, where only administrators can see them. Your password is never stored as typed.</p>
+  </div>
+  <div class="blk">
+   <h2>Questions first?</h2>
+   <p><a href="contact.html?topic=question">Ask us</a>, or <a href="contact.html?topic=demo">request a demo</a> before you ask for an account.</p>
+  </div>
+ </aside>
+</section>
+</main>
+
+<footer><div class="in"><span>parcellscope · brain imaging analysis in one place</span><span>Brain shape: MNI152 template and Harvard-Oxford atlas, from FSL</span></div></footer>
+</div>
+<script>
+(function(){
+ const tabs=[document.getElementById('t-req'),document.getElementById('t-chk')];
+ function sel(i){tabs.forEach((t,k)=>{t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=k!==i;});}
+ tabs.forEach((t,i)=>{t.addEventListener('click',()=>sel(i));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){sel(1-i);tabs[1-i].focus();}})});
+ const req=document.getElementById('p-req');
+ req.addEventListener('submit',e=>{e.preventDefault();if(!req.reportValidity())return;
+  document.getElementById('pw').value='';   // never keep the password in the page
+  const s=document.getElementById('sent');s.classList.add('on');s.scrollIntoView({behavior:'smooth',block:'nearest'});});
+ const chk=document.getElementById('p-chk');
+ chk.addEventListener('submit',e=>{e.preventDefault();if(!chk.reportValidity())return;
+  document.getElementById('st-d').textContent=new Date().toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'});
+  document.getElementById('st').hidden=false;});
+})();
+</script>
+</body>
+</html>

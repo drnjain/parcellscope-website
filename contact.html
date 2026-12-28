@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact · parcellscope</title>
+<meta name="description" content="Contact parcellscope: request a demo, ask for access, or ask a question.">
+<meta name="theme-color" content="#FBF9F4">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="site">
+
+<header class="top"><div class="in">
+ <a class="brand" href="index.html" aria-label="parcellscope, home">parcellscope</a>
+ <nav aria-label="Sections">
+  <a href="index.html#time">Save time</a><a href="index.html#does">What it does</a><a href="index.html#designs">Study designs</a><a href="index.html#ease">How it works</a><a href="contact.html" aria-current="page">Contact</a>
+ </nav>
+ <a class="btn sm" href="https://app.parcellscope.com/" target="_blank" rel="noopener">Access App</a>
+</div></header>
+
+<main>
+<section class="in page-hero">
+ <p class="ey">Contact</p>
+ <h1>Talk to <em>us.</em></h1>
+ <p class="lead">Ask for a demo on data like yours, ask for an account, or just ask a question. We reply by email.</p>
+</section>
+
+<section class="in cols">
+ <form class="card" id="contact" novalidate>
+  <div class="topics" role="radiogroup" aria-label="What is this about?">
+   <label><input type="radio" name="topic" value="demo" checked><span>Request a demo<small>A guided tour on data like yours</small></span></label>
+   <label><input type="radio" name="topic" value="access"><span>Request access<small>An account to use the app</small></span></label>
+   <label><input type="radio" name="topic" value="question"><span>A question<small>About the app or the methods</small></span></label>
+   <label><input type="radio" name="topic" value="together"><span>Working together<small>Studies, data or teaching</small></span></label>
+  </div>
+
+  <div class="done" id="to-access" style="border-left-color:var(--c-blue);background:#F1F6F5">
+   <b>Accounts have their own form.</b>
+   <p>It asks for the details an administrator needs to set up your account and its rights. <a href="request-access.html">Go to the access request →</a></p>
+  </div>
+
+  <div class="fgrid" id="fields">
+   <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required></div>
+   <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+   <div class="field"><label for="org">Institution <i>(optional)</i></label><input id="org" name="org" autocomplete="organization"></div>
+   <div class="field"><label for="role">Your role <i>(optional)</i></label>
+    <select id="role" name="role"><option value="">Choose…</option><option>Principal investigator</option><option>Postdoctoral researcher</option><option>PhD student</option><option>Research staff</option><option>Clinician</option><option>Other</option></select></div>
+
+   <div class="field demo-only"><label for="data">Your data</label>
+    <select id="data" name="data"><option value="">Choose…</option><option>HCP-Aging / AABC</option><option>Other HCP-style data</option><option>Our own MRI study</option><option>Not sure yet</option></select></div>
+   <div class="field demo-only"><label for="when">Suits you best</label>
+    <select id="when" name="when"><option value="">Choose…</option><option>Weekday mornings</option><option>Weekday afternoons</option><option>Flexible</option></select></div>
+   <div class="field full demo-only"><span class="lab">Most interested in</span>
+    <div class="checks-in">
+     <label><input type="checkbox" name="interest" value="connectivity"> Connectivity between areas</label>
+     <label><input type="checkbox" name="interest" value="structure"> Brain structure (VBM)</label>
+     <label><input type="checkbox" name="interest" value="longitudinal"> Longitudinal data</label>
+     <label><input type="checkbox" name="interest" value="models"> Mixed models</label>
+    </div></div>
+
+   <div class="field full"><label for="msg" id="msg-label">Anything we should know?</label><textarea id="msg" name="message" placeholder="Your study, your questions, or what you would like to see."></textarea></div>
+  </div>
+
+  <div class="form-foot">
+   <p>We use these details only to reply to you. They are not shared or added to any mailing list.</p>
+   <button class="btn" type="submit" id="send">Send request</button>
+  </div>
+  <div class="done" id="done" role="status">
+   <b>Thank you. Your message is ready.</b>
+   <p><span class="proto">Prototype</span> This form is not connected yet, so nothing was sent. Once connected, you will get a reply by email.</p>
+  </div>
+ </form>
+
+ <aside class="aside">
+  <div class="blk">
+   <h2>What happens <em>next</em></h2>
+   <ol>
+    <li><span><b>We read your message</b> and reply by email.</span></li>
+    <li><span><b>For a demo</b>, we agree a time and run it online, on example data or data like yours.</span></li>
+    <li><span><b>For an account</b>, an administrator reviews the request and sets your rights.</span></li>
+   </ol>
+  </div>
+  <div class="blk">
+   <h2>In a demo</h2>
+   <p>A guided walk through preparing data, choosing brain areas, single-session, multi-session and longitudinal results, a mixed model, and saving a figure.</p>
+  </div>
+  <div class="blk">
+   <h2>Already have an account?</h2>
+   <p>Use <b>Access App</b> at the top of any page.</p>
+  </div>
+ </aside>
+</section>
+</main>
+
+<footer><div class="in"><span>parcellscope · brain imaging analysis in one place</span><span>Brain shape: MNI152 template and Harvard-Oxford atlas, from FSL</span></div></footer>
+</div>
+<script>
+(function(){
+ const f=document.getElementById('contact'),demo=[...f.querySelectorAll('.demo-only')],
+  fields=document.getElementById('fields'),toAccess=document.getElementById('to-access'),
+  send=document.getElementById('send'),done=document.getElementById('done'),lab=document.getElementById('msg-label');
+ const labels={demo:['Anything we should know?','Send request'],question:['Your question','Send question'],together:['Tell us about the idea','Send message']};
+ function topic(v){
+  demo.forEach(d=>d.hidden=v!=='demo');
+  const acc=v==='access';
+  toAccess.classList.toggle('on',acc);fields.hidden=acc;send.parentElement.hidden=acc;done.classList.remove('on');
+  if(!acc){lab.textContent=labels[v][0];send.textContent=labels[v][1];}
+ }
+ f.addEventListener('change',e=>{if(e.target.name==='topic')topic(e.target.value)});
+ const q=new URLSearchParams(location.search).get('topic');
+ if(q){const r=f.querySelector('input[name="topic"][value="'+q+'"]');if(r)r.checked=true;}
+ topic(f.querySelector('input[name="topic"]:checked').value);
+ f.addEventListener('submit',e=>{
+  e.preventDefault();
+  if(!f.reportValidity())return;
+  done.classList.add('on');done.scrollIntoView({behavior:'smooth',block:'nearest'});
+ });
+})();
+</script>
+</body>
+</html>

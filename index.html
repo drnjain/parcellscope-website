@@ -24,7 +24,7 @@
 <header class="top"><div class="in">
  <a class="brand" href="#top" aria-label="parcellscope, back to top"><span class="mark" aria-hidden="true"></span>parcellscope</a>
  <nav aria-label="Sections">
-  <a href="#time">Save time</a><a href="#does">What it does</a><a href="#designs">Study designs</a><a href="#ease">How it works</a><a href="#trust">Checks</a>
+  <a href="#time">Save time</a><a href="#does">What it does</a><a href="#designs">Study designs</a><a href="#ease">How it works</a><a href="#trust">Checks</a><a href="contact.html">Contact</a>
  </nav>
  <a class="btn sm" href="https://app.parcellscope.com/" target="_blank" rel="noopener">Access App</a>
 </div></header>
@@ -38,15 +38,29 @@
   <h1>From scans to <em>figures,</em> step by step.</h1>
   <p class="lead">parcellscope brings the steps of a brain imaging study together: preparing the data, choosing brain areas, running the statistics and drawing figures. Most of it is done with menus, tick boxes and buttons, and each step shows its settings so you can check them.</p>
   <div class="ctas">
-   <a class="btn" href="https://app.parcellscope.com/" target="_blank" rel="noopener">Access App</a>
+   <a class="btn" href="contact.html?topic=demo">Request a demo</a>
    <a class="btn ghost" href="#ease">See how it works</a>
   </div>
   <p class="spec">Functional connectivity · brain structure (VBM) · behaviour · single-session, multi-session and longitudinal data · mixed models</p>
  </div>
- <div class="s3d">
-  <canvas data-anim="brain3d" aria-label="A rotating 3D brain with its deep inner areas lit up; drag to turn it"></canvas>
-  <p class="hint">drag to turn · double-click to reset</p>
- </div>
+ <figure class="s3d fig">
+  <div class="fig-h"><b>Fig. 1 · Deep brain areas</b><span>MNI152 · Harvard-Oxford</span></div>
+  <div class="stage">
+   <canvas data-anim="brain3d" aria-label="A rotating 3D brain with its deep inner areas lit up; drag to turn it"></canvas>
+  </div>
+  <div class="notes">
+   <div class="note-card"><b>In the app</b>The same brain in four views, at one scale.<div class="views"><i>3D</i><i>Sagittal</i><i>Coronal</i><i>Axial</i></div></div>
+   <div class="note-card"><b>Choose by clicking</b>Click a point to list every area under it, from the atlases you switch on.</div>
+   <div class="note-card"><b>Left and right</b>Each area is kept per side; one on the wrong side is flagged.</div>
+  </div>
+  <ul class="legend">
+   <li style="--k:var(--c1)"><b>Thalamus</b>left and right</li>
+   <li style="--k:var(--c2)"><b>Striatum</b>caudate, putamen, accumbens</li>
+   <li style="--k:var(--c3)"><b>Hippocampus</b>left and right</li>
+   <li style="--k:var(--c4)"><b>Pallidum, amygdala</b>left and right</li>
+  </ul>
+  <p class="fig-cap"><b>Drag to turn</b> · double-click to reset. Public templates only; no participant data.</p>
+ </figure>
 </section>
 
 <section class="in strip" aria-label="parcellscope at a glance">
@@ -353,8 +367,8 @@
 <section class="in end">
  <div class="band">
   <h2>Try it on <em>your study.</em></h2>
-  <div><p>Sign in with your account, from any device. No account yet? Ask for one.</p>
-  <a class="btn light" href="https://app.parcellscope.com/" target="_blank" rel="noopener">Access App</a></div>
+  <div><p>See it working on data like yours, or ask for an account to try it yourself.</p>
+  <div class="ctas" style="margin-top:0"><a class="btn light" href="contact.html?topic=demo">Request a demo</a><a class="btn ghost-light" href="request-access.html">Request access</a></div></div>
  </div>
 </section>
 </main>

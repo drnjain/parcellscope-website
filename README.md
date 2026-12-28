@@ -11,9 +11,12 @@ private repository.
 | File | What it is |
 |---|---|
 | `index.html` | the page: all text and the links |
+| `contact.html` | Contact page: request a demo, ask a question, working together (`?topic=demo` opens it on the demo choice); a prototype, its form sends nothing yet |
+| `request-access.html` | Ask for an account: the person picks a username and password, an admin approves and sets the rights; a prototype, its form sends nothing yet |
 | `site.css` | colours, fonts and layout (phone to wide monitor) |
 | `brain.js` | the rotating 3D brain in the top section; drag to turn it, double-click to reset |
 | `site.js` | the "How easy it is" demo: four steps that play in turn; clicking a step pauses it |
+| `designs/admin-access.html` | clickable design of the app's admin **Access requests** tab, with made-up example requests; `designs/ACCESS_REQUESTS.md` says how it would be built into the app |
 | `designs/` | two alternative looks of the same page, for comparison: `b-editorial.html` (journal style) and `c-bento.html` (dark tiles); not linked from the main page |
 | `favicon.svg` | the browser-tab icon |
 | `.nojekyll` | tells GitHub Pages to serve the files as they are |
@@ -32,8 +35,9 @@ No figures about time saved are given: the saving is shown by comparison, not in
 
 Plain static files with no build step. A change pushed to `main` is live a minute or two later.
 
-To change the app address, edit the `href="https://app.parcellscope.com/"` lines in
-`index.html` (there are three Access App buttons, each with `target="_blank"` to open a new tab).
+**Access App** appears only in the header of each page (`index.html`, `contact.html`,
+`request-access.html`), opening `https://app.parcellscope.com/` in a new tab; change the address there.
+Elsewhere the calls to action are **Request a demo** (to `contact.html?topic=demo`) and **Request access**.
 
 The brain shape comes from FSL's MNI152 1 mm template (every surface voxel) and the
 Harvard-Oxford subcortical atlas (thalamus, caudate, putamen, pallidum, hippocampus,
